@@ -1,0 +1,3731 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Tập Tiếng Trung Chuyên Ngành Marketing (市场营销学)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans SC', sans-serif;
+            background-color: #f8fafc;
+        }
+        .zh-text {
+            font-family: 'Noto Sans SC', 'Inter', sans-serif;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-600 text-white flex items-center justify-center font-bold text-lg shadow-sm zh-text">
+                    营
+                </div>
+                <div>
+                    <h1 class="font-bold text-slate-900 text-base sm:text-lg leading-tight">市场营销学 · 题库系统</h1>
+                    <p class="text-xs text-slate-500 hidden sm:block">Hệ thống ôn luyện & Phòng thi ảo Tiếng Trung Marketing (138 câu)</p>
+                </div>
+            </div>
+
+            <nav class="flex items-center gap-1 sm:gap-2 bg-slate-100 p-1 rounded-xl">
+                <button onclick="switchMode('practice')" id="nav-practice" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-indigo-600 shadow-sm">
+                    Ôn Luyện
+                </button>
+                <button onclick="switchMode('exam')" id="nav-exam" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
+                    Phòng Thi Ảo
+                </button>
+                <button onclick="switchMode('notes')" id="nav-notes" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
+                    Sổ Tay & Từ Vựng
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6">
+
+        <!-- ==================== MODE 1: PRACTICE MODE ==================== -->
+        <section id="view-practice" class="space-y-6">
+            <!-- Filter & Progress Header -->
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 mr-1">Chủ đề:</span>
+                    <select id="topic-filter" onchange="filterPracticeQuestions()" class="bg-slate-50 border border-slate-200 text-slate-700 text-sm rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option value="all">Tất cả (138 câu)</option>
+                        <option value="1">Chương 1: Khái niệm & Lịch sử Marketing (Câu 1-9, 81-88)</option>
+                        <option value="2">Chương 2: Môi trường Marketing - PEST, SWOT, 5 Forces (Câu 10-11, 50-52, 89-91, 99)</option>
+                        <option value="3">Chương 3: Hành vi Người tiêu dùng & Thị trường Tổ chức (Câu 12-19, 53-60, 92-98, 100)</option>
+                        <option value="4">Chương 4: Nghiên cứu & Dự báo Nhu cầu Thị trường (Câu 20-26, 44, 61-66, 101-107)</option>
+                        <option value="5">Chương 5: STP - Phân khúc, Mục tiêu & Định vị (Câu 27-29, 42, 48, 67-68, 108)</option>
+                        <option value="6">Chương 6: Chiến lược Sản phẩm & Thương hiệu (Câu 30-31, 35, 69-76, 109, 113-114)</option>
+                        <option value="7">Chương 7: Chiến lược Giá (Câu 32, 36-38, 80, 118, 121-124, 131, 133, 138)</option>
+                        <option value="8">Chương 8: Kênh phân phối & Xúc tiến hỗn hợp (Câu 33-34, 39-41, 43, 45-47, 49, 77-79, 110-112, 115-117, 119-120, 125-130, 132, 134-137)</option>
+                    </select>
+                </div>
+
+                <div class="flex items-center gap-4 text-sm">
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                        <span class="text-slate-600">Đúng: <strong id="stat-correct" class="text-emerald-600">0</strong></span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                        <span class="text-slate-600">Sai: <strong id="stat-wrong" class="text-rose-600">0</strong></span>
+                    </div>
+                    <button onclick="resetPracticeStats()" class="text-xs text-slate-400 hover:text-indigo-600 underline">Làm mới</button>
+                </div>
+            </div>
+
+            <!-- Question Workspace Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left: Question Card & Detailed Explanation -->
+                <div class="lg:col-span-8 space-y-5">
+                    <div class="bg-white rounded-2xl p-5 sm:p-7 border border-slate-200 shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <span id="p-q-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700">
+                                Câu 1 / 138
+                            </span>
+                            <span id="p-q-chapter" class="text-xs text-slate-400 font-medium">
+                                Khái niệm cơ bản
+                            </span>
+                        </div>
+
+                        <!-- Question Text -->
+                        <h2 id="p-q-text" class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed zh-text mb-2">
+                            <!-- Injected by JS -->
+                        </h2>
+                        <p id="p-q-vi" class="text-sm text-slate-500 italic mb-6">
+                            <!-- Vietnamese translation -->
+                        </p>
+
+                        <!-- Options List -->
+                        <div id="p-options-list" class="space-y-3">
+                            <!-- Options injected by JS -->
+                        </div>
+
+                        <!-- Navigation Buttons -->
+                        <div class="flex items-center justify-between mt-7 pt-5 border-t border-slate-100">
+                            <button onclick="prevPracticeQuestion()" id="btn-prev-q" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 text-sm font-semibold hover:bg-slate-50 disabled:opacity-40 transition-all">
+                                ← Câu trước
+                            </button>
+                            <button onclick="nextPracticeQuestion()" id="btn-next-q" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 shadow-sm transition-all">
+                                Câu tiếp theo →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Explanation Panel (Shown after answering) -->
+                    <div id="p-explanation-box" class="hidden bg-white rounded-2xl p-5 sm:p-7 border border-indigo-100 shadow-sm space-y-4">
+                        <div class="flex items-center gap-2 pb-3 border-b border-slate-100">
+                            <span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-sm">💡</span>
+                            <h3 class="font-bold text-slate-900 text-base">Phân tích & Giải thích chi tiết từng đáp án</h3>
+                        </div>
+
+                        <!-- Core Knowledge Summary -->
+                        <div id="p-exp-core" class="bg-slate-50 rounded-xl p-4 text-sm text-slate-700 leading-relaxed border border-slate-200/60">
+                        </div>
+
+                        <!-- Option-by-option Breakdown -->
+                        <div id="p-exp-breakdown" class="space-y-2.5">
+                        </div>
+
+                        <!-- Vocabulary Highlights -->
+                        <div id="p-exp-vocab" class="pt-2">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Question Navigator Grid -->
+                <div class="lg:col-span-4">
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm sticky top-24">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-bold text-slate-800 text-sm">Danh sách câu hỏi</h3>
+                            <span id="p-grid-count" class="text-xs text-slate-500">138 câu</span>
+                        </div>
+                        <div id="p-question-grid" class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-6 gap-1.5 max-h-[420px] overflow-y-auto pr-1">
+                            <!-- Grid items injected by JS -->
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Đúng</span>
+                            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Sai</span>
+                            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-indigo-600 inline-block"></span> Đang xem</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== MODE 2: VIRTUAL EXAM ROOM ==================== -->
+        <section id="view-exam" class="hidden">
+            <!-- Setup Screen -->
+            <div id="exam-setup" class="max-w-2xl mx-auto bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+                <div class="text-center space-y-2">
+                    <div class="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto text-2xl font-bold">
+                        ⏱️
+                    </div>
+                    <h2 class="text-2xl font-bold text-slate-900">Phòng Thi Ảo Chuẩn Đề Trường</h2>
+                    <p class="text-sm text-slate-500">Cấu trúc mô phỏng bài thi thật (50 câu × 0.2 điểm = 10 điểm), có đồng hồ đếm ngược và chấm điểm tự động kèm giải thích chi tiết.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
+                        <label class="block text-xs font-bold uppercase text-slate-500">Số lượng câu hỏi</label>
+                        <select id="exam-count" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="20">20 câu (Thi nhanh - 0.5đ/câu)</option>
+                            <option value="50" selected>50 câu (Chuẩn đề gốc - 0.2đ/câu)</option>
+                            <option value="100">100 câu (Tổng ôn chuyên sâu)</option>
+                            <option value="138">138 câu (Toàn bộ ngân hàng đề)</option>
+                        </select>
+                    </div>
+
+                    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
+                        <label class="block text-xs font-bold uppercase text-slate-500">Thời gian làm bài</label>
+                        <select id="exam-duration" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="15">15 phút</option>
+                            <option value="30">30 phút</option>
+                            <option value="45" selected>45 phút (Tiêu chuẩn)</option>
+                            <option value="60">60 phút</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="bg-amber-50 border border-amber-200/80 rounded-xl p-4 text-xs text-amber-800 space-y-1">
+                    <p class="font-bold">Lưu ý quy chế phòng thi ảo:</p>
+                    <ul class="list-disc list-inside space-y-0.5 text-amber-700">
+                        <li>Hệ thống tự động trộn ngẫu nhiên các câu hỏi trong bộ đề 138 câu.</li>
+                        <li>Khi hết giờ, bài thi sẽ tự động nộp và hiển thị bảng phân tích kết quả.</li>
+                        <li>Sau khi nộp bài, bạn có thể xem lại giải thích chi tiết cho từng câu đúng/sai.</li>
+                    </ul>
+                </div>
+
+                <button onclick="startExam()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 text-white font-bold text-base shadow-md hover:from-indigo-700 hover:to-blue-700 transition-all">
+                    Bắt đầu tính giờ làm bài
+                </button>
+            </div>
+
+            <!-- Active Exam Interface -->
+            <div id="exam-active" class="hidden space-y-5">
+                <!-- Sticky Exam Header -->
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-600 font-mono font-bold text-lg border border-rose-100 flex items-center gap-2">
+                            <span>⏱</span>
+                            <span id="exam-timer">45:00</span>
+                        </span>
+                        <div class="text-xs sm:text-sm text-slate-600">
+                            Đã làm: <strong id="exam-answered-count" class="text-indigo-600">0</strong> / <span id="exam-total-count">50</span> câu
+                        </div>
+                    </div>
+
+                    <button onclick="openSubmitModal()" class="px-5 py-2 rounded-xl bg-emerald-600 text-white text-sm font-bold hover:bg-emerald-700 shadow-sm transition-all">
+                        Nộp bài & Chấm điểm
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Exam Question Area -->
+                    <div class="lg:col-span-8">
+                        <div class="bg-white rounded-2xl p-5 sm:p-7 border border-slate-200 shadow-sm">
+                            <div class="flex items-center justify-between mb-4">
+                                <span id="e-q-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700">
+                                    Câu 1 / 50
+                                </span>
+                                <button onclick="toggleFlagExamQuestion()" id="btn-flag-q" class="text-xs font-semibold px-3 py-1 rounded-lg border border-slate-200 text-slate-500 hover:bg-amber-50 hover:text-amber-600 hover:border-amber-200 transition-all">
+                                    🚩 Đánh dấu xem lại
+                                </button>
+                            </div>
+
+                            <h2 id="e-q-text" class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed zh-text mb-6">
+                            </h2>
+
+                            <div id="e-options-list" class="space-y-3">
+                            </div>
+
+                            <div class="flex items-center justify-between mt-7 pt-5 border-t border-slate-100">
+                                <button onclick="prevExamQuestion()" id="e-btn-prev" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 text-sm font-semibold hover:bg-slate-50 disabled:opacity-40">
+                                    ← Câu trước
+                                </button>
+                                <button onclick="nextExamQuestion()" id="e-btn-next" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 shadow-sm">
+                                    Câu tiếp theo →
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Exam Answer Sheet -->
+                    <div class="lg:col-span-4">
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm sticky top-24">
+                            <h3 class="font-bold text-slate-800 text-sm mb-3">Phiếu trả lời</h3>
+                            <div id="e-question-grid" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-2 max-h-[400px] overflow-y-auto pr-1">
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-indigo-600 inline-block"></span> Đã chọn</span>
+                                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Đánh dấu</span>
+                                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded border border-slate-300 inline-block"></span> Trống</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exam Results & Detailed Review -->
+            <div id="exam-result" class="hidden space-y-6">
+                <!-- Score Summary Card -->
+                <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm text-center space-y-4">
+                    <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700">KẾT QUẢ BÀI THI</span>
+                    <div class="flex items-baseline justify-center gap-1">
+                        <span id="res-score" class="text-5xl font-extrabold text-indigo-600">8.6</span>
+                        <span class="text-xl font-bold text-slate-400">/ 10 điểm</span>
+                    </div>
+                    <p id="res-feedback" class="text-sm font-medium text-slate-600 max-w-md mx-auto">
+                        Kết quả rất tốt! Bạn đã nắm vững các khái niệm cốt lõi của môn Thị trường Marketing.
+                    </p>
+
+                    <div class="grid grid-cols-3 gap-3 max-w-lg mx-auto pt-2">
+                        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-100">
+                            <div id="res-correct" class="text-xl font-bold text-emerald-600">43</div>
+                            <div class="text-xs text-emerald-700">Câu đúng</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-rose-50 border border-rose-100">
+                            <div id="res-wrong" class="text-xl font-bold text-rose-600">7</div>
+                            <div class="text-xs text-rose-700">Câu sai / Trống</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                            <div id="res-time" class="text-xl font-bold text-slate-700">24:15</div>
+                            <div class="text-xs text-slate-500">Thời gian làm</div>
+                        </div>
+                    </div>
+
+                    <div class="pt-3 flex flex-wrap justify-center gap-3">
+                        <button onclick="resetExamSetup()" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 shadow-sm">
+                            Thi đề mới
+                        </button>
+                        <button onclick="filterExamReview('wrong')" class="px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50 text-rose-700 text-sm font-semibold hover:bg-rose-100">
+                            Chỉ xem câu sai
+                        </button>
+                        <button onclick="filterExamReview('all')" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-700 text-sm font-semibold hover:bg-slate-50">
+                            Xem toàn bộ bài làm
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Detailed Review List -->
+                <div id="exam-review-list" class="space-y-4">
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== MODE 3: STUDY NOTES & VOCABULARY ==================== -->
+        <section id="view-notes" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+                <h2 class="text-xl font-bold text-slate-900 mb-1">Hệ thống Kiến thức & Chú thích Chuyên ngành</h2>
+                <p class="text-sm text-slate-500 mb-6">Tổng hợp toàn bộ lý thuyết trọng tâm, mô hình (4P, 4C, SMART, PEST, SWOT, 5 Áp lực cạnh tranh) và từ vựng tiếng Trung Marketing.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="notes-container">
+                    <!-- Notes injected via JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Custom Modal for Confirming Exam Submission (No browser confirm/alert) -->
+    <div id="submit-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-100 space-y-4">
+            <h3 class="text-lg font-bold text-slate-900">Xác nhận nộp bài thi?</h3>
+            <p id="modal-submit-msg" class="text-sm text-slate-600 leading-relaxed">
+                Bạn vẫn còn một số câu chưa chọn đáp án. Bạn có chắc chắn muốn nộp bài ngay bây giờ không?
+            </p>
+            <div class="flex items-center justify-end gap-3 pt-2">
+                <button onclick="closeSubmitModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 text-sm font-semibold hover:bg-slate-50">
+                    Tiếp tục làm bài
+                </button>
+                <button onclick="submitExam()" class="px-5 py-2 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 shadow-sm">
+                    Nộp bài ngay
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. COMPLETE DATABASE OF 138 QUESTIONS + DETAILED EXPLANATIONS & TRANSLATIONS
+        // =========================================================================
+        const QUESTIONS_DB = [
+            {
+                id: 1, chapter: 1,
+                q: "市场营销学作为独立学科诞生的重要标志之一是什么？",
+                vi: "Một trong những dấu mốc quan trọng đánh dấu sự ra đời của Marketing như một ngành khoa học độc lập là gì?",
+                options: [
+                    "A. 19世纪末工业革命的推进",
+                    "B. 杰罗姆·麦卡锡提出4P营销组合理论",
+                    "C. 阿奇·肖出版《关于分销的若干问题》",
+                    "D. 信息技术的飞速发展"
+                ],
+                ans: 2,
+                core: "Năm 1912, Arch W. Shaw (阿奇·肖) xuất bản cuốn 《关于分销的若干问题》 (Some Problems in Market Distribution), đánh dấu bước ngoặt tách Marketing khỏi Kinh tế học để trở thành một ngành khoa học độc lập (独立学科).",
+                breakdown: [
+                    "A. Sai: Cách mạng công nghiệp cuối TK 19 tạo tiền đề kinh tế nhưng chưa phải dấu mốc học thuật độc lập.",
+                    "B. Sai: Jerome McCarthy提出 4P vào năm 1960 (giai đoạn phát triển, không phải lúc mới ra đời).",
+                    "C. Đúng: Tác phẩm năm 1912 của Arch W. Shaw là cột mốc kinh điển đánh dấu sự ra đời của môn Marketing.",
+                    "D. Sai: Công nghệ thông tin phát triển thuộc thời kỳ hiện đại cuối TK 20 - 21."
+                ],
+                vocab: "独立学科 (dúlì xuékē): ngành khoa học độc lập | 分销 (fēnxiāo): phân phối"
+            },
+            {
+                id: 2, chapter: 1,
+                q: "哪个时期标志着市场营销进入了快速发展阶段？",
+                vi: "Giai đoạn nào đánh dấu Marketing bước vào thời kỳ phát triển nhanh chóng?",
+                options: [
+                    "A. 19世纪末20世纪初",
+                    "B. 20世纪50年代——70年代",
+                    "C. 20世纪80年代至今",
+                    "D. 二战前"
+                ],
+                ans: 1,
+                core: "Giai đoạn từ thập niên 1950 đến 1970 (sau Thế chiến II) chứng kiến sự bùng nổ kinh tế, chuyển từ 'trọng sản xuất' sang 'trọng nhu cầu thị trường' và sự ra đời của lý thuyết 4P.",
+                breakdown: [
+                    "A. Sai: Cuối TK 19 - đầu TK 20 là thời kỳ manh nha/hình thành (萌芽期).",
+                    "B. Đúng: Thập niên 50–70 của TK 20 là giai đoạn phát triển nhanh chóng (快速发展阶段).",
+                    "C. Sai: Từ thập niên 80 đến nay là giai đoạn chín muồi và đổi mới hiện đại (成熟期).",
+                    "D. Sai: Trước Thế chiến II lý thuyết Marketing vẫn chủ yếu xoay quanh tiêu thụ và phân phối hàng hóa."
+                ],
+                vocab: "快速发展阶段 (kuàisù fāzhǎn jiēduàn): giai đoạn phát triển nhanh chóng"
+            },
+            {
+                id: 3, chapter: 1,
+                q: "以下哪个选项不属于4P营销组合？",
+                vi: "Phương án nào sau đây KHÔNG thuộc tổ hợp Marketing 4P?",
+                options: [
+                    "A. 产品 (Product)",
+                    "B. 成本 (Cost)",
+                    "C. 渠道 (Place)",
+                    "D. 促销 (Promotion)"
+                ],
+                ans: 1,
+                core: "Mô hình 4P gồm: 产品 (Product - Sản phẩm), 价格 (Price - Giá cả), 渠道 (Place - Kênh phân phối), 促销 (Promotion - Xúc tiến).",
+                breakdown: [
+                    "A. Thuộc 4P (Product).",
+                    "B. Đúng (Không thuộc 4P): 成本 (Cost - Chi phí) thuộc mô hình 4C (Customer, Cost, Convenience, Communication).",
+                    "C. Thuộc 4P (Place).",
+                    "D. Thuộc 4P (Promotion)."
+                ],
+                vocab: "营销组合 (yíngxiāo zǔhé): tổ hợp Marketing | 成本 (chéngběn): chi phí"
+            },
+            {
+                id: 4, chapter: 1,
+                q: "什么是市场细分的基础？",
+                vi: "Cơ sở của việc phân khúc thị trường (Market Segmentation) là gì?",
+                options: [
+                    "A. 企业的生产能力",
+                    "B. 政府政策",
+                    "C. 消费者的共同需求",
+                    "D. 消费者的需求差异"
+                ],
+                ans: 3,
+                core: "Phân khúc thị trường dựa trên sự khác biệt về nhu cầu (需求差异) của người tiêu dùng để chia thị trường tổng thể thành các nhóm nhỏ đồng nhất.",
+                breakdown: [
+                    "A. Sai: Năng lực sản xuất là yếu tố nội bộ khi chọn thị trường mục tiêu, không phải cơ sở phân khúc.",
+                    "B. Sai: Chính sách chính phủ là yếu tố môi trường vĩ mô.",
+                    "C. Sai: Nếu mọi người đều có nhu cầu giống hệt nhau thì không cần phân khúc thị trường.",
+                    "D. Đúng: Chính vì nhu cầu người tiêu dùng khác nhau (需求差异) nên mới cần phân khúc thị trường."
+                ],
+                vocab: "市场细分 (shìchǎng xìfēn): phân khúc thị trường | 需求差异 (xūqiú chāyì): sự khác biệt nhu cầu"
+            },
+            {
+                id: 5, chapter: 1,
+                q: "下列哪一项不是市场营销的本质？",
+                vi: "Mục nào sau đây KHÔNG phải là bản chất của Marketing?",
+                options: [
+                    "A. 提高企业成本",
+                    "B. 满足消费者需求",
+                    "C. 创造价值",
+                    "D. 建立关系"
+                ],
+                ans: 0,
+                core: "Bản chất cốt lõi của Marketing là thấu hiểu và thỏa mãn nhu cầu khách hàng, sáng tạo giá trị và xây dựng quan hệ bền vững, chứ không phải làm tăng chi phí doanh nghiệp.",
+                breakdown: [
+                    "A. Đúng (Không phải bản chất): Làm tăng chi phí doanh nghiệp đi ngược lại mục tiêu quản trị hiệu quả.",
+                    "B. Sai: Thỏa mãn nhu cầu người tiêu dùng là hạt nhân của Marketing.",
+                    "C. Sai: Sáng tạo và truyền tải giá trị là chức năng cốt lõi.",
+                    "D. Sai: Xây dựng quan hệ khách hàng dài hạn là trọng tâm của Marketing hiện đại."
+                ],
+                vocab: "本质 (běnzhì): bản chất | 创造价值 (chuàngzào jiàzhí): sáng tạo giá trị"
+            },
+            {
+                id: 6, chapter: 1,
+                q: "关于4C营销组合中的“沟通”，下列描述正确的是？",
+                vi: "Về chữ 'Giao tiếp' (Communication) trong tổ hợp 4C, mô tả nào sau đây là đúng?",
+                options: [
+                    "A. 注重单向信息传递",
+                    "B. 强调双向互动",
+                    "C. 主要通过广告实现",
+                    "D. 不涉及客户反馈"
+                ],
+                ans: 1,
+                core: "Khác với Promotion (xúc tiến một chiều) trong 4P, Communication trong 4C nhấn mạnh sự tương tác hai chiều (双向互动) và lắng nghe phản hồi từ khách hàng.",
+                breakdown: [
+                    "A. Sai: Truyền thông tin một chiều là đặc điểm của cách làm cũ.",
+                    "B. Đúng: 4C lấy khách hàng làm trung tâm nên nhấn mạnh giao tiếp tương tác hai chiều.",
+                    "C. Sai: Giao tiếp 4C đa kênh, không chỉ phụ thuộc vào quảng cáo đơn thuần.",
+                    "D. Sai: Phản hồi của khách hàng là yếu tố bắt buộc trong giao tiếp hai chiều."
+                ],
+                vocab: "双向互动 (shuāngxiàng hùdòng): tương tác hai chiều | 客户反馈 (kèhù fǎnkuì): phản hồi khách hàng"
+            },
+            {
+                id: 7, chapter: 1,
+                q: "市场营销战略计划的主要内容不包括以下哪一项？",
+                vi: "Nội dung chính của kế hoạch chiến lược Marketing KHÔNG bao gồm mục nào dưới đây?",
+                options: [
+                    "A. 目标设定",
+                    "B. 市场分析",
+                    "C. 产品定价",
+                    "D. 实施与控制"
+                ],
+                ans: 2,
+                core: "Kế hoạch chiến lược (战略计划) ở tầm vĩ mô gồm: Phân tích thị trường, Thiết lập mục tiêu, Lựa chọn chiến lược, Thực thi & Kiểm soát. 'Định giá sản phẩm' thuộc chiến thuật cụ thể (4P).",
+                breakdown: [
+                    "A. Thuộc nội dung kế hoạch chiến lược (Thiết lập mục tiêu).",
+                    "B. Thuộc nội dung kế hoạch chiến lược (Phân tích thị trường).",
+                    "C. Đúng (Không thuộc tầm chiến lược tổng thể): 产品定价 thuộc triển khai chiến thuật Marketing Mix (4P).",
+                    "D. Thuộc nội dung kế hoạch chiến lược (Thực thi và kiểm soát)."
+                ],
+                vocab: "战略计划 (zhànlüè jìhuà): kế hoạch chiến lược | 产品定价 (chǎnpǐn dìngjià): định giá sản phẩm"
+            },
+            {
+                id: 8, chapter: 1,
+                q: "在SMART原则中，“S”代表什么？",
+                vi: "Trong nguyên tắc SMART, chữ 'S' đại diện cho điều gì?",
+                options: [
+                    "A. Specific (具体的)",
+                    "B. Sustainable (可持续的)",
+                    "C. Strategic (战略性的)",
+                    "D. Simple (简单的)"
+                ],
+                ans: 0,
+                core: "Nguyên tắc thiết lập mục tiêu SMART: S - Specific (Cụ thể), M - Measurable (Đo lường được), A - Achievable (Khả thi), R - Relevant (Liên quan/Thực tế), T - Time-bound (Có thời hạn).",
+                breakdown: [
+                    "A. Đúng: Specific (具体的/明确的) - Mục tiêu phải rõ ràng, cụ thể.",
+                    "B. Sai: Sustainable không nằm trong chữ S của SMART.",
+                    "C. Sai: Strategic không nằm trong chữ S của SMART.",
+                    "D. Sai: Simple không nằm trong chữ S của SMART."
+                ],
+                vocab: "具体的 (jùtǐ de): cụ thể | 可衡量的 (kě héngliáng de): đo lường được"
+            },
+            {
+                id: 9, chapter: 1,
+                q: "下列哪个选项不是市场导向的核心特征？",
+                vi: "Phương án nào sau đây KHÔNG phải là đặc trưng cốt lõi của Định hướng thị trường (Market Orientation)?",
+                options: [
+                    "A. 顾客导向",
+                    "B. 竞争导向",
+                    "C. 部门间协调",
+                    "D. 价格优先"
+                ],
+                ans: 3,
+                core: "Theo Narver & Slater, 3 trụ cột cốt lõi của Định hướng thị trường (市场导向) là: Định hướng khách hàng (顾客导向), Định hướng đối thủ cạnh tranh (竞争导向) và Phối hợp liên phòng ban (部门间协调).",
+                breakdown: [
+                    "A. Là đặc trưng cốt lõi (Lấy khách hàng làm trung tâm).",
+                    "B. Là đặc trưng cốt lõi (Theo dõi và phản ứng với đối thủ).",
+                    "C. Là đặc trưng cốt lõi (Các bộ phận cùng phối hợp tạo giá trị cho khách).",
+                    "D. Đúng (Không phải): 'Ưu tiên giá cả' không phải đặc trưng của định hướng thị trường."
+                ],
+                vocab: "市场导向 (shìchǎng dǎoxiàng): định hướng thị trường | 部门间协调 (bùmén jiān xiétiáo): phối hợp liên phòng ban"
+            },
+            {
+                id: 10, chapter: 2,
+                q: "在PEST分析框架中，“T”代表的是什么？",
+                vi: "Trong khung phân tích PEST, chữ 'T' đại diện cho yếu tố nào?",
+                options: [
+                    "A. Technology (技术)",
+                    "B. Trend (趋势)",
+                    "C. Threat (威胁)",
+                    "D. Trade (贸易)"
+                ],
+                ans: 0,
+                core: "PEST phân tích môi trường vĩ mô: P - Political (Chính trị), E - Economic (Kinh tế), S - Social (Xã hội), T - Technological (Công nghệ/Kỹ thuật).",
+                breakdown: [
+                    "A. Đúng: Technology/Technological (技术环境).",
+                    "B. Sai: Trend thuộc phân tích xu hướng chung.",
+                    "C. Sai: Threat là chữ T trong SWOT.",
+                    "D. Sai: Trade không phải chữ T trong PEST."
+                ],
+                vocab: "宏观环境 (hóngguān huánjìng): môi trường vĩ mô | 技术 (jìshù): công nghệ, kỹ thuật"
+            },
+            {
+                id: 11, chapter: 2,
+                q: "下列哪一项不是波特五力模型分析中的要素？",
+                vi: "Mục nào sau đây KHÔNG phải là yếu tố trong Mô hình 5 áp lực cạnh tranh của Michael Porter?",
+                options: [
+                    "A. 现有竞争者的竞争",
+                    "B. 潜在进入者的威胁",
+                    "C. 供应商的议价能力",
+                    "D. 政府政策的影响"
+                ],
+                ans: 3,
+                core: "Mô hình 5 áp lực cạnh tranh (波特五力模型) gồm: (1) Đối thủ hiện tại, (2) Đối thủ tiềm ẩn, (3) Sản phẩm thay thế, (4) Quyền thương lượng của nhà cung cấp, (5) Quyền thương lượng của người mua.",
+                breakdown: [
+                    "A. Thuộc 5 áp lực (Cạnh tranh nội bộ ngành).",
+                    "B. Thuộc 5 áp lực (Đe dọa từ gia nhập mới).",
+                    "C. Thuộc 5 áp lực (Sức mạnh mặc cả của nhà cung cấp).",
+                    "D. Đúng (Không thuộc 5 lực): Chính sách chính phủ thuộc phân tích môi trường vĩ mô PEST."
+                ],
+                vocab: "波特五力模型 (Bōtè wǔlì móxíng): mô hình 5 áp lực Porter | 议价能力 (yìjià nénglì): năng lực mặc cả"
+            },
+            {
+                id: 12, chapter: 3,
+                q: "下列哪一项不是消费者市场的特点？",
+                vi: "Mục nào sau đây KHÔNG phải là đặc điểm của thị trường người tiêu dùng (B2C)?",
+                options: [
+                    "A. 广泛性",
+                    "B. 分散性",
+                    "C. 稳定性",
+                    "D. 易变性"
+                ],
+                ans: 2,
+                core: "Thị trường người tiêu dùng có tính rộng khắp (广泛性), phân tán (分散性), dễ thay đổi theo thị hiếu/mùa vụ (易变性), tính thay thế cao, chứ KHÔNG ổn định cố định.",
+                breakdown: [
+                    "A. Là đặc điểm của B2C (ai cũng là người tiêu dùng).",
+                    "B. Là đặc điểm của B2C (phân bố địa lý rải rác).",
+                    "C. Đúng (Không phải đặc điểm): Nhu cầu cá nhân thay đổi liên tục nên không có tính ổn định cao.",
+                    "D. Là đặc điểm của B2C (dễ biến động theo mốt, thu nhập)."
+                ],
+                vocab: "消费者市场 (xiāofèizhě shìchǎng): thị trường người tiêu dùng | 易变性 (yìbiànxìng): tính dễ biến đổi"
+            },
+            {
+                id: 13, chapter: 3,
+                q: "在影响消费者购买行为的因素中，下列哪个选项不属于文化因素？",
+                vi: "Trong các yếu tố ảnh hưởng hành vi mua của người tiêu dùng, mục nào KHÔNG thuộc yếu tố văn hóa?",
+                options: [
+                    "A. 文化",
+                    "B. 亚文化",
+                    "C. 社会阶层",
+                    "D. 家庭"
+                ],
+                ans: 3,
+                core: "Nhóm yếu tố Văn hóa (文化因素) gồm 3 yếu tố: Văn hóa (文化), Nhánh văn hóa (亚文化) và Tầng lớp xã hội (社会阶层). Gia đình (家庭) thuộc nhóm yếu tố Xã hội (社会因素).",
+                breakdown: [
+                    "A. Thuộc yếu tố văn hóa.",
+                    "B. Thuộc yếu tố văn hóa (nhánh văn hóa theo vùng miền, tôn giáo, dân tộc).",
+                    "C. Thuộc yếu tố văn hóa.",
+                    "D. Đúng (Không thuộc văn hóa): 家庭 thuộc nhóm yếu tố Xã hội (社会因素)."
+                ],
+                vocab: "亚文化 (yàwénhuà): nhánh văn hóa | 社会阶层 (shèhuì jiēcéng): tầng lớp xã hội"
+            },
+            {
+                id: 14, chapter: 3,
+                q: "下列哪一项属于社会因素中的参照群体？",
+                vi: "Mục nào sau đây thuộc 'Nhóm tham khảo' (Reference Groups) trong yếu tố xã hội?",
+                options: [
+                    "A. 家庭成员",
+                    "B. 文化背景",
+                    "C. 个性特征",
+                    "D. 职业"
+                ],
+                ans: 0,
+                core: "Nhóm tham khảo (参照群体) là những nhóm người có ảnh hưởng trực tiếp hoặc gián tiếp đến thái độ và hành vi của một người (như gia đình, bạn bè, đồng nghiệp, thần tượng).",
+                breakdown: [
+                    "A. Đúng: Thành viên gia đình là nhóm tham khảo sơ cấp có ảnh hưởng trực tiếp nhất.",
+                    "B. Sai: Bối cảnh văn hóa thuộc yếu tố văn hóa.",
+                    "C. Sai: Đặc điểm tính cách thuộc yếu tố cá nhân/tâm lý.",
+                    "D. Sai: Nghề nghiệp thuộc yếu tố cá nhân (个人因素)."
+                ],
+                vocab: "参照群体 (cānzhào qúntǐ): nhóm tham khảo | 购买行为 (gòumǎi xíngwéi): hành vi mua sắm"
+            },
+            {
+                id: 15, chapter: 3,
+                q: "消费者购买决策过程的第一步是什么？",
+                vi: "Bước đầu tiên trong quy trình ra quyết định mua của người tiêu dùng là gì?",
+                options: [
+                    "A. 信息收集",
+                    "B. 确认问题",
+                    "C. 方案评价",
+                    "D. 购买决策"
+                ],
+                ans: 1,
+                core: "Quy trình 5 bước ra quyết định mua: (1) Nhận biết vấn đề/nhu cầu (确认问题) → (2) Tìm kiếm thông tin (信息收集) → (3) Đánh giá phương án (方案评价) → (4) Quyết định mua (购买决策) → (5) Hành vi sau mua (购后行为).",
+                breakdown: [
+                    "A. Sai: Tìm kiếm thông tin là bước thứ 2.",
+                    "B. Đúng: Nhận biết vấn đề/nhu cầu là bước khởi đầu.",
+                    "C. Sai: Đánh giá phương án là bước thứ 3.",
+                    "D. Sai: Quyết định mua là bước thứ 4."
+                ],
+                vocab: "确认问题 (quèrèn wèntí): nhận biết vấn đề/nhu cầu | 方案评价 (fāng'àn píngjià): đánh giá phương án"
+            },
+            {
+                id: 16, chapter: 3,
+                q: "企业针对消费者购买行为的营销策略不包括以下哪一项？",
+                vi: "Chiến lược Marketing của doanh nghiệp hướng tới hành vi mua của người tiêu dùng KHÔNG bao gồm mục nào?",
+                options: [
+                    "A. 产品策略",
+                    "B. 价格策略",
+                    "C. 渠道策略",
+                    "D. 技术策略"
+                ],
+                ans: 3,
+                core: "Các chiến lược Marketing tác động đến hành vi mua chính là 4P: Sản phẩm, Giá cả, Kênh phân phối và Xúc tiến. 'Chiến lược kỹ thuật' thuộc bộ phận R&D/Sản xuất.",
+                breakdown: [
+                    "A. Thuộc Marketing Mix.",
+                    "B. Thuộc Marketing Mix.",
+                    "C. Thuộc Marketing Mix.",
+                    "D. Đúng (Không thuộc chiến lược Marketing tác động hành vi mua)."
+                ],
+                vocab: "营销策略 (yíngxiāo cèlüè): chiến lược Marketing"
+            },
+            {
+                id: 17, chapter: 3,
+                q: "产业市场的一个显著特点是？",
+                vi: "Một đặc điểm nổi bật của thị trường công nghiệp / tổ chức (B2B) là gì?",
+                options: [
+                    "A. 购买者数量众多",
+                    "B. 购买规模较小",
+                    "C. 购买者地理位置相对集中",
+                    "D. 需求弹性大"
+                ],
+                ans: 2,
+                core: "Thị trường B2B (产业市场) có đặc điểm: Ít người mua nhưng quy mô mỗi đơn hàng rất lớn, vị trí địa lý tập trung (VD: khu công nghiệp), và nhu cầu ít co giãn theo giá.",
+                breakdown: [
+                    "A. Sai: Số lượng người mua ít hơn nhiều so với thị trường B2C.",
+                    "B. Sai: Quy mô mua sắm rất lớn (mua sỉ, mua theo hợp đồng lớn).",
+                    "C. Đúng: Người mua tập trung theo vùng công nghiệp/ngành nghề.",
+                    "D. Sai: Nhu cầu B2B mang tính phái sinh nên độ co giãn theo giá thấp (缺乏弹性)."
+                ],
+                vocab: "产业市场 (chǎnyè shìchǎng): thị trường công nghiệp (B2B) | 地理位置集中: vị trí địa lý tập trung"
+            },
+            {
+                id: 18, chapter: 3,
+                q: "产业购买行为类型中，哪种情况最简单？",
+                vi: "Trong các loại hình hành vi mua của tổ chức, tình huống nào đơn giản nhất?",
+                options: [
+                    "A. 直接重购",
+                    "B. 修正重购",
+                    "C. 新购",
+                    "D. 租赁"
+                ],
+                ans: 0,
+                core: "3 loại hành vi mua B2B: Mua lặp lại trực tiếp (直接重购 - đơn giản nhất, đặt hàng lại theo thói quen), Mua lặp lại có điều chỉnh (修正重购), và Mua mới (新购 - phức tạp nhất).",
+                breakdown: [
+                    "A. Đúng: 直接重购 (Straight Rebuy) chỉ cần đặt lại đơn hàng cũ mà không cần thay đổi điều khoản.",
+                    "B. Sai: 修正重购 (Modified Rebuy) cần điều chỉnh quy cách, giá cả hoặc nhà cung cấp.",
+                    "C. Sai: 新购 (New Task) là tình huống phức tạp và rủi ro nhất.",
+                    "D. Sai: Thuê (租赁) là hình thức thanh toán/sở hữu, không phải 1 trong 3 loại hành vi mua cơ bản."
+                ],
+                vocab: "直接重购 (zhíjiē chónggòu): mua lặp lại trực tiếp | 新购 (xīngòu): mua mới"
+            },
+            {
+                id: 19, chapter: 3,
+                q: "组织市场与消费者市场的区别之一是？",
+                vi: "Một trong những điểm khác biệt giữa thị trường tổ chức và thị trường người tiêu dùng là gì?",
+                options: [
+                    "A. 组织市场购买者数量更多",
+                    "B. 组织市场需求具有派生性",
+                    "C. 组织市场更注重品牌形象",
+                    "D. 组织市场购买频率更高"
+                ],
+                ans: 1,
+                core: "Nhu cầu của thị trường tổ chức mang tính phái sinh (派生性/引申需求) – tức là bắt nguồn từ nhu cầu của người tiêu dùng cuối cùng.",
+                breakdown: [
+                    "A. Sai: Thị trường tổ chức có ít người mua hơn nhưng quy mô mỗi lần mua lớn.",
+                    "B. Đúng: 派生性 (Derived demand) là đặc trưng kinh điển của thị trường tổ chức.",
+                    "C. Sai: Tổ chức chú trọng thông số kỹ thuật, hiệu quả chi phí và dịch vụ hơn là hình ảnh thương hiệu cảm tính.",
+                    "D. Sai: Tổ chức mua theo lô lớn nên tần suất mua thấp hơn người tiêu dùng cá nhân."
+                ],
+                vocab: "组织市场 (zǔzhī shìchǎng): thị trường tổ chức | 派生性 (pàishēngxìng): tính phái sinh"
+            },
+            {
+                id: 20, chapter: 4,
+                q: "市场营销调研的第一步是什么？",
+                vi: "Bước đầu tiên của nghiên cứu Marketing (Marketing Research) là gì?",
+                options: [
+                    "A. 制定调研计划",
+                    "B. 确定调研问题与目标",
+                    "C. 收集信息",
+                    "D. 分析信息"
+                ],
+                ans: 1,
+                core: "Quy trình nghiên cứu Marketing 4 bước: (1) Xác định vấn đề & mục tiêu nghiên cứu → (2) Lập kế hoạch nghiên cứu → (3) Thu thập thông tin → (4) Phân tích thông tin & báo cáo.",
+                breakdown: [
+                    "A. Sai: Lập kế hoạch là bước 2.",
+                    "B. Đúng: Xác định đúng vấn đề và mục tiêu là bước đầu tiên quan trọng nhất.",
+                    "C. Sai: Thu thập thông tin là bước 3.",
+                    "D. Sai: Phân tích thông tin là bước 4."
+                ],
+                vocab: "市场营销调研 (shìchǎng yíngxiāo diàoyán): nghiên cứu Marketing"
+            },
+            {
+                id: 21, chapter: 4,
+                q: "在确定调研目标时，下列哪一项不是必须的？",
+                vi: "Khi xác định mục tiêu nghiên cứu, mục nào sau đây KHÔNG bắt buộc phải làm ngay ở bước này?",
+                options: [
+                    "A. 明确调研背景",
+                    "B. 界定调研问题",
+                    "C. 设计问卷",
+                    "D. 确定调研目标"
+                ],
+                ans: 2,
+                core: "Thiết kế bảng hỏi (设计问卷) thuộc bước thứ 2 là 'Lập kế hoạch nghiên cứu' (制定调研计划), không nằm trong bước 1 'Xác định mục tiêu'.",
+                breakdown: [
+                    "A. Cần thiết ở bước 1 (Làm rõ bối cảnh).",
+                    "B. Cần thiết ở bước 1 (Xác định giới hạn vấn đề).",
+                    "C. Đúng (Không thuộc bước 1): Thiết kế bảng hỏi thuộc giai đoạn lập kế hoạch thực thi.",
+                    "D. Cần thiết ở bước 1."
+                ],
+                vocab: "设计问卷 (shèjì wènjuàn): thiết kế bảng hỏi | 界定 (jièdìng): xác định ranh giới"
+            },
+            {
+                id: 22, chapter: 4,
+                q: "以下哪种方法不适合用于大规模收集定量数据？",
+                vi: "Phương pháp nào dưới đây KHÔNG phù hợp để thu thập dữ liệu định lượng quy mô lớn?",
+                options: [
+                    "A. 问卷调查",
+                    "B. 访谈",
+                    "C. 观察",
+                    "D. 实验"
+                ],
+                ans: 1,
+                core: "Phỏng vấn (访谈法) chủ yếu là nghiên cứu định tính chuyên sâu, tốn nhiều thời gian và chi phí cao nên chỉ thực hiện được trên mẫu nhỏ, khó thu thập dữ liệu định lượng quy mô lớn.",
+                breakdown: [
+                    "A. Sai: Bảng hỏi là công cụ tốt nhất để thu thập định lượng quy mô lớn.",
+                    "B. Đúng: Phỏng vấn sâu khó triển khai trên diện rộng với số lượng lớn.",
+                    "C. Sai: Quan sát tự động (như camera, dữ liệu quét mã) có thể thu thập dữ liệu lớn.",
+                    "D. Sai: Thử nghiệm A/B trực tuyến có thể thực hiện trên quy mô lớn."
+                ],
+                vocab: "定量数据 (dìngliàng shùjù): dữ liệu định lượng | 访谈 (fǎngtán): phỏng vấn"
+            },
+            {
+                id: 23, chapter: 4,
+                q: "在制定调研计划中，哪一步骤涉及选择合适的样本规模？",
+                vi: "Trong việc lập kế hoạch nghiên cứu, bước nào liên quan đến việc lựa chọn quy mô mẫu phù hợp?",
+                options: [
+                    "A. 确定调研内容",
+                    "B. 确定调研方法",
+                    "C. 确定调研对象",
+                    "D. 确定样本规模"
+                ],
+                ans: 3,
+                core: "Kế hoạch chọn mẫu (抽样计划) bao gồm 3 quyết định: Đối tượng chọn mẫu (抽样单位), Quy mô mẫu (样本规模) và Quy trình chọn mẫu (抽样程序).",
+                breakdown: [
+                    "A. Sai: Xác định nội dung cần thu thập.",
+                    "B. Sai: Chọn phương pháp quan sát, khảo sát hay thực nghiệm.",
+                    "C. Sai: Xác định ai sẽ được khảo sát.",
+                    "D. Đúng: Xác định quy mô mẫu (bao nhiêu người) chính là bước 确定样本规模."
+                ],
+                vocab: "样本规模 (yàngběn guīmó): quy mô mẫu | 调研计划 (diàoyán jìhuà): kế hoạch khảo sát"
+            },
+            {
+                id: 24, chapter: 4,
+                q: "关于整理数据的说法，错误的是？",
+                vi: "Phát biểu nào sau đây về việc xử lý/sắp xếp dữ liệu là SAI?",
+                options: [
+                    "A. 只需关注有效数据",
+                    "B. 对收集到的信息进行整理和分类",
+                    "C. 使用统计软件或电子表格工具",
+                    "D. 去除无效数据和错误数据"
+                ],
+                ans: 0,
+                core: "Khi xử lý dữ liệu thô, cần kiểm tra toàn bộ dữ liệu thu về để sàng lọc, loại bỏ dữ liệu lỗi/không hợp lệ chứ không thể 'chỉ chú ý dữ liệu hợp lệ' ngay từ đầu mà bỏ qua bước làm sạch.",
+                breakdown: [
+                    "A. Đúng (Phát biểu sai): Phải rà soát cả dữ liệu lỗi để làm sạch (data cleaning), nếu bỏ mặc sẽ làm sai lệch kết quả.",
+                    "B. Đúng nguyên tắc: Cần phân loại và sắp xếp dữ liệu.",
+                    "C. Đúng nguyên tắc: Dùng SPSS, Excel để xử lý.",
+                    "D. Đúng nguyên tắc: Loại bỏ dữ liệu rác, dữ liệu sai."
+                ],
+                vocab: "整理数据 (zhěnglǐ shùjù): xử lý/sắp xếp dữ liệu | 无效数据 (wúxiào shùjù): dữ liệu không hợp lệ"
+            },
+            {
+                id: 25, chapter: 4,
+                q: "市场需求测量的主要概念是？",
+                vi: "Khái niệm chính của đo lường nhu cầu thị trường là gì?",
+                options: [
+                    "A. 测量市场总需求",
+                    "B. 测量潜在需求",
+                    "C. 测量实际销售额",
+                    "D. 所有上述选项"
+                ],
+                ans: 3,
+                core: "Đo lường nhu cầu thị trường bao gồm việc ước tính tổng nhu cầu thị trường (市场总需求), nhu cầu tiềm năng (潜在需求) và doanh số thực tế của ngành/doanh nghiệp (实际销售额).",
+                breakdown: [
+                    "A. Đúng nhưng chưa đủ.",
+                    "B. Đúng nhưng chưa đủ.",
+                    "C. Đúng nhưng chưa đủ.",
+                    "D. Đúng: Bao gồm tất cả các yếu tố trên."
+                ],
+                vocab: "市场需求测量 (shìchǎng xūqiú cèliáng): đo lường nhu cầu thị trường | 潜在需求: nhu cầu tiềm năng"
+            },
+            {
+                id: 26, chapter: 4,
+                q: "下列哪项不属于市场需求测量的重要性？",
+                vi: "Mục nào sau đây KHÔNG thuộc tầm quan trọng của việc đo lường nhu cầu thị trường?",
+                options: [
+                    "A. 为企业战略决策提供依据",
+                    "B. 优化产品和服务",
+                    "C. 提高员工满意度",
+                    "D. 制定营销策略"
+                ],
+                ans: 2,
+                core: "Đo lường nhu cầu giúp ra quyết định chiến lược, tối ưu sản phẩm và lập kế hoạch Marketing. Nâng cao sự hài lòng của nhân viên thuộc quản trị nhân sự nội bộ.",
+                breakdown: [
+                    "A. Là tầm quan trọng của đo lường nhu cầu.",
+                    "B. Là tầm quan trọng của đo lường nhu cầu.",
+                    "C. Đúng (Không thuộc): Nâng cao sự hài lòng nhân viên là nhiệm vụ của phòng Nhân sự (HR).",
+                    "D. Là tầm quan trọng của đo lường nhu cầu."
+                ],
+                vocab: "战略决策 (zhànlüè juécè): quyết định chiến lược | 员工满意度: sự hài lòng của nhân viên"
+            },
+            {
+                id: 27, chapter: 5,
+                q: "市场细分的作用不包括以下哪一项？",
+                vi: "Tác dụng của phân khúc thị trường KHÔNG bao gồm mục nào dưới đây?",
+                options: [
+                    "A. 有利于选择目标市场和制定市场营销策略",
+                    "B. 有利于发掘市场机会，开拓新市场",
+                    "C. 有利于集中人力、物力投入目标市场",
+                    "D. 有利于增加企业的生产成本"
+                ],
+                ans: 3,
+                core: "Phân khúc thị trường giúp chọn đúng thị trường mục tiêu, phát hiện cơ hội mới và tập trung nguồn lực hiệu quả, chứ không nhằm mục đích làm tăng chi phí sản xuất.",
+                breakdown: [
+                    "A. Là tác dụng đúng của phân khúc thị trường.",
+                    "B. Là tác dụng đúng (phát hiện ngách thị trường mới).",
+                    "C. Là tác dụng đúng (tối ưu hóa phân bổ nguồn lực).",
+                    "D. Đúng (Không phải tác dụng): Làm tăng chi phí sản xuất là điều doanh nghiệp luôn muốn tránh."
+                ],
+                vocab: "发掘市场机会 (fājué shìchǎng jīhuì): khai phá cơ hội thị trường | 目标市场: thị trường mục tiêu"
+            },
+            {
+                id: 28, chapter: 5,
+                q: "下列哪种方法不属于地理细分的依据？",
+                vi: "Phương pháp nào sau đây KHÔNG thuộc cơ sở phân khúc theo địa lý (Geographic Segmentation)?",
+                options: [
+                    "A. 国家和地区",
+                    "B. 收入水平",
+                    "C. 城市和农村",
+                    "D. 气候和地形"
+                ],
+                ans: 1,
+                core: "Mức thu nhập (收入水平) thuộc tiêu chí phân khúc theo Nhân khẩu học (人口细分), không phải phân khúc địa lý.",
+                breakdown: [
+                    "A. Thuộc phân khúc địa lý (Quốc gia và khu vực).",
+                    "B. Đúng (Không thuộc địa lý): Thu nhập thuộc phân khúc nhân khẩu học (人口细分).",
+                    "C. Thuộc phân khúc địa lý (Thành thị và nông thôn).",
+                    "D. Thuộc phân khúc địa lý (Khí hậu và địa hình)."
+                ],
+                vocab: "地理细分 (dìlǐ xìfēn): phân khúc địa lý | 人口细分 (rénkǒu xìfēn): phân khúc nhân khẩu học"
+            },
+            {
+                id: 29, chapter: 5,
+                q: "产品定位不包括以下哪一项？",
+                vi: "Định vị sản phẩm (Product Positioning) KHÔNG bao gồm mục nào dưới đây?",
+                options: [
+                    "A. 销售渠道",
+                    "B. 目标市场",
+                    "C. 目标客户群体",
+                    "D. 独特卖点"
+                ],
+                ans: 0,
+                core: "Định vị sản phẩm tập trung vào việc xác định thị trường/khách hàng mục tiêu và điểm bán hàng độc nhất (USP) trong tâm trí khách hàng. Chi tiết kênh bán hàng thuộc chiến thuật triển khai Place.",
+                breakdown: [
+                    "A. Đúng (Không thuộc khái niệm định vị): 销售渠道 thuộc chiến lược phân phối cụ thể sau khi đã định vị.",
+                    "B. Thuộc yếu tố xác định định vị.",
+                    "C. Thuộc yếu tố xác định định vị.",
+                    "D. Thuộc yếu tố cốt lõi của định vị (USP - 独特卖点)."
+                ],
+                vocab: "产品定位 (chǎnpǐn dìngwèi): định vị sản phẩm | 独特卖点 (dútè màidiǎn): điểm bán hàng độc nhất (USP)"
+            },
+            {
+                id: 30, chapter: 6,
+                q: "在产品创新中，企业应该关注什么？",
+                vi: "Trong đổi mới sản phẩm, doanh nghiệp nên quan tâm đến điều gì?",
+                options: [
+                    "A. 行业技术发展趋势",
+                    "B. 新的产品功能",
+                    "C. 新的款式或包装",
+                    "D. 所有上述选项"
+                ],
+                ans: 3,
+                core: "Đổi mới sản phẩm toàn diện cần theo sát xu hướng công nghệ ngành, phát triển tính năng mới cũng như cải tiến kiểu dáng và bao bì.",
+                breakdown: [
+                    "A. Đúng nhưng chưa đủ.",
+                    "B. Đúng nhưng chưa đủ.",
+                    "C. Đúng nhưng chưa đủ.",
+                    "D. Đúng: Bao gồm tất cả các khía cạnh trên."
+                ],
+                vocab: "产品创新 (chǎnpǐn chuàngxīn): đổi mới sản phẩm | 款式 (kuǎnshì): kiểu dáng"
+            },
+            {
+                id: 31, chapter: 6,
+                q: "品牌建设的主要内容不包括？",
+                vi: "Nội dung chính của xây dựng thương hiệu KHÔNG bao gồm mục nào?",
+                options: [
+                    "A. 品牌名称",
+                    "B. 生产成本",
+                    "C. 标志",
+                    "D. 口号"
+                ],
+                ans: 1,
+                core: "Xây dựng nhận diện thương hiệu gồm: Tên thương hiệu (品牌名称), Logo/biểu tượng (标志), Khẩu hiệu (口号)... Chi phí sản xuất thuộc quản trị vận hành/kế toán.",
+                breakdown: [
+                    "A. Thuộc xây dựng thương hiệu.",
+                    "B. Đúng (Không thuộc): Chi phí sản xuất thuộc quản lý sản xuất.",
+                    "C. Thuộc xây dựng thương hiệu (Logo).",
+                    "D. Thuộc xây dựng thương hiệu (Slogan)."
+                ],
+                vocab: "品牌建设 (pǐnpái jiànshè): xây dựng thương hiệu | 口号 (kǒuhào): khẩu hiệu (Slogan)"
+            },
+            {
+                id: 32, chapter: 7,
+                q: "下列哪一项不属于价格策略中的定价方法？",
+                vi: "Mục nào sau đây KHÔNG thuộc các phương pháp định giá cơ bản trong chiến lược giá?",
+                options: [
+                    "A. 质量导向定价法",
+                    "B. 成本导向定价法",
+                    "C. 需求导向定价法",
+                    "D. 竞争导向定价法"
+                ],
+                ans: 0,
+                core: "3 phương pháp định giá cơ bản trong Marketing là: Định giá theo chi phí (成本导向), Định giá theo nhu cầu/giá trị cảm nhận (需求导向) và Định giá theo cạnh tranh (竞争导向).",
+                breakdown: [
+                    "A. Đúng (Không có phương pháp định giá cơ bản tên là 'định giá định hướng chất lượng').",
+                    "B. Là 1 trong 3 phương pháp cơ bản.",
+                    "C. Là 1 trong 3 phương pháp cơ bản.",
+                    "D. Là 1 trong 3 phương pháp cơ bản."
+                ],
+                vocab: "成本导向定价法: định giá theo chi phí | 竞争导向定价法: định giá theo cạnh tranh"
+            },
+            {
+                id: 33, chapter: 8,
+                q: "渠道管理中，企业与渠道商合作的目标是什么？",
+                vi: "Trong quản trị kênh phân phối, mục tiêu hợp tác giữa doanh nghiệp và nhà phân phối là gì?",
+                options: [
+                    "A. 制定销售目标",
+                    "B. 制定营销策略",
+                    "C. 提高销售能力和服务水平",
+                    "D. 所有上述选项"
+                ],
+                ans: 3,
+                core: "Hợp tác với thành viên kênh nhằm thống nhất mục tiêu doanh số, phối hợp chiến lược Marketing và nâng cao năng lực bán hàng, dịch vụ khách hàng.",
+                breakdown: [
+                    "A. Đúng nhưng chưa đủ.",
+                    "B. Đúng nhưng chưa đủ.",
+                    "C. Đúng nhưng chưa đủ.",
+                    "D. Đúng: Tất cả các mục tiêu trên đều cần thiết trong quản trị kênh."
+                ],
+                vocab: "渠道管理 (qúdào guǎnlǐ): quản trị kênh phân phối | 渠道商: nhà phân phối/đại lý"
+            },
+            {
+                id: 34, chapter: 8,
+                q: "广告宣传计划不包括以下哪一项？",
+                vi: "Kế hoạch tuyên truyền quảng cáo KHÔNG bao gồm mục nào dưới đây?",
+                options: [
+                    "A. 选择广告媒体",
+                    "B. 设计广告内容",
+                    "C. 降低产品成本",
+                    "D. 提高品牌知名度"
+                ],
+                ans: 2,
+                core: "Lập kế hoạch quảng cáo gồm xác định mục tiêu (tăng nhận diện), thiết kế thông điệp/nội dung và lựa chọn kênh truyền thông. Giảm chi phí sản phẩm thuộc khâu sản xuất.",
+                breakdown: [
+                    "A. Thuộc kế hoạch quảng cáo (Chọn kênh media).",
+                    "B. Thuộc kế hoạch quảng cáo (Thiết kế nội dung).",
+                    "C. Đúng (Không thuộc kế hoạch quảng cáo): Giảm giá thành thuộc sản xuất/cung ứng.",
+                    "D. Thuộc mục tiêu kế hoạch quảng cáo."
+                ],
+                vocab: "广告媒体 (guǎnggào méitǐ): phương tiện truyền thông quảng cáo | 品牌知名度: độ nhận diện thương hiệu"
+            },
+            {
+                id: 35, chapter: 6,
+                q: "品牌的核心作用不包括？",
+                vi: "Vai trò cốt lõi của thương hiệu KHÔNG bao gồm mục nào?",
+                options: [
+                    "A. 识别产品",
+                    "B. 传递信息",
+                    "C. 提高生产效率",
+                    "D. 建立信任"
+                ],
+                ans: 2,
+                core: "Thương hiệu giúp nhận diện sản phẩm, truyền tải thông điệp giá trị và xây dựng niềm tin với khách hàng, chứ không trực tiếp làm tăng năng suất dây chuyền sản xuất.",
+                breakdown: [
+                    "A. Là vai trò cốt lõi của thương hiệu.",
+                    "B. Là vai trò cốt lõi của thương hiệu.",
+                    "C. Đúng (Không phải vai trò thương hiệu): Tăng hiệu suất sản xuất nhờ công nghệ và quản trị vận hành.",
+                    "D. Là vai trò cốt lõi của thương hiệu."
+                ],
+                vocab: "识别产品 (shíbié chǎnpǐn): nhận diện sản phẩm | 建立信任: xây dựng niềm tin"
+            },
+            {
+                id: 36, chapter: 7,
+                q: "在定价策略中，哪种方法是基于市场需求和消费者感知价值来设定价格？",
+                vi: "Trong chiến lược giá, phương pháp nào định giá dựa trên nhu cầu thị trường và giá trị cảm nhận của người tiêu dùng?",
+                options: [
+                    "A. 成本加成定价法",
+                    "B. 感知价值定价法",
+                    "C. 竞争导向定价法",
+                    "D. 渗透定价法"
+                ],
+                ans: 1,
+                core: "Định giá theo giá trị cảm nhận (感知价值定价法) lấy nhận thức về giá trị của người mua làm căn cứ chính để đặt giá thay vì chỉ cộng chi phí.",
+                breakdown: [
+                    "A. Sai: Định giá cộng thêm vào chi phí (Cost-plus pricing).",
+                    "B. Đúng: Perceived-value pricing (感知价值定价法).",
+                    "C. Sai: Định giá theo đối thủ cạnh tranh.",
+                    "D. Sai: Định giá thâm nhập thị trường (giá thấp để chiếm thị phần)."
+                ],
+                vocab: "感知价值定价法 (gǎnzhī jiàzhí dìngjiàfǎ): định giá theo giá trị cảm nhận"
+            },
+            {
+                id: 37, chapter: 7,
+                q: "下列哪一项不属于竞争导向定价法？",
+                vi: "Mục nào sau đây KHÔNG thuộc phương pháp định giá theo cạnh tranh?",
+                options: [
+                    "A. 随行就市定价法",
+                    "B. 差别定价法",
+                    "C. 投标定价法",
+                    "D. 市场撇脂定价法"
+                ],
+                ans: 1,
+                core: "Định giá phân biệt (差别定价法 - Price Discrimination) thuộc nhóm Định giá theo nhu cầu (需求导向定价法). Lưu ý: Trong bộ đề gốc đáp án B được đánh dấu rõ là thuộc 需求导向.",
+                breakdown: [
+                    "A. Thuộc định giá theo cạnh tranh (Định giá theo mức giá hiện hành của thị trường).",
+                    "B. Đúng (Không thuộc cạnh tranh): 差别定价法 thuộc định giá theo nhu cầu (需求导向定价法).",
+                    "C. Thuộc định giá theo cạnh tranh (Định giá đấu thầu).",
+                    "D. Hớt váng thị trường (thường xét trong định giá sản phẩm mới, nhưng theo chú thích đề gốc B là đáp án chuẩn xác định rõ thuộc 需求导向)."
+                ],
+                vocab: "随行就市定价法: định giá theo mặt bằng thị trường | 差别定价法: định giá phân biệt"
+            },
+            {
+                id: 38, chapter: 7,
+                q: "企业为了迅速占领市场份额并阻止竞争对手进入市场，通常会选择哪种定价策略？",
+                vi: "Để nhanh chóng chiếm lĩnh thị phần và ngăn cản đối thủ gia nhập thị trường, doanh nghiệp thường chọn chiến lược giá nào?",
+                options: [
+                    "A. 渗透定价法",
+                    "B. 市场撇脂定价法",
+                    "C. 成本加成定价法",
+                    "D. 需求导向定价法"
+                ],
+                ans: 0,
+                core: "Định giá thâm nhập (渗透定价法 - Penetration Pricing) đặt mức giá ban đầu thấp để thu hút lượng lớn khách hàng nhanh chóng, tăng quy mô sản xuất giảm giá thành và tạo rào cản ngăn đối thủ.",
+                breakdown: [
+                    "A. Đúng: 渗透定价法 dùng giá thấp để đánh chiếm thị phần nhanh.",
+                    "B. Sai: 撇脂定价法 (Hớt váng) đặt giá rất cao lúc mới ra mắt để thu lợi nhuận ngắn hạn.",
+                    "C. Sai: Cộng chi phí để định giá, không nhắm mục tiêu chặn đối thủ.",
+                    "D. Sai: Định giá theo cảm nhận nhu cầu."
+                ],
+                vocab: "渗透定价法 (shèntòu dìngjiàfǎ): định giá thâm nhập | 市场撇脂定价法: định giá hớt váng"
+            },
+            {
+                id: 39, chapter: 8,
+                q: "在制定促销策略时，以下哪个选项不是促销组合的一部分？",
+                vi: "Khi xây dựng chiến lược xúc tiến, mục nào sau đây KHÔNG phải là một phần của tổ hợp xúc tiến (Promotion Mix)?",
+                options: [
+                    "A. 广告",
+                    "B. 销售促进",
+                    "C. 公共关系",
+                    "D. 生产管理"
+                ],
+                ans: 3,
+                core: "4 công cụ xúc tiến hỗn hợp (促销组合) gồm: Quảng cáo (广告), Khuyến mãi/Xúc tiến bán (销售促进/营业推广), Quan hệ công chúng (公共关系) và Bán hàng cá nhân (人员推销).",
+                breakdown: [
+                    "A. Thuộc tổ hợp xúc tiến (Advertising).",
+                    "B. Thuộc tổ hợp xúc tiến (Sales Promotion).",
+                    "C. Thuộc tổ hợp xúc tiến (Public Relations).",
+                    "D. Đúng (Không thuộc): Quản trị sản xuất thuộc bộ phận vận hành nhà máy."
+                ],
+                vocab: "促销组合 (cùxiāo zǔhé): tổ hợp xúc tiến | 销售促进 (xiāoshòu cùjìn): khuyến mãi/xúc tiến bán"
+            },
+            {
+                id: 40, chapter: 8,
+                q: "关于广告的功能，下列哪一项描述不正确？",
+                vi: "Về chức năng của quảng cáo, mô tả nào sau đây KHÔNG chính xác?",
+                options: [
+                    "A. 提高品牌知名度",
+                    "B. 创造产品差异化",
+                    "C. 直接增加销售额",
+                    "D. 影响消费者态度"
+                ],
+                ans: 2,
+                core: "Quảng cáo có tác dụng dài hạn trong việc nâng cao nhận diện, tạo khác biệt và tác động thái độ, nhưng KHÔNG trực tiếp chốt đơn/tăng doanh số tức thì như Khuyến mãi (销售促进) hay Bán hàng trực tiếp.",
+                breakdown: [
+                    "A. Đúng chức năng của quảng cáo.",
+                    "B. Đúng chức năng của quảng cáo.",
+                    "C. Đúng (Mô tả không chính xác): Quảng cáo không tạo doanh số trực tiếp ngay lập tức.",
+                    "D. Đúng chức năng của quảng cáo."
+                ],
+                vocab: "差异化 (chāyìhuà): sự khác biệt hóa | 销售额 (xiāoshòu'é): doanh số bán hàng"
+            },
+            {
+                id: 41, chapter: 8,
+                q: "市场营销中的物流功能指的是什么？",
+                vi: "Chức năng Logistics (phân phối vật chất) trong Marketing đề cập đến điều gì?",
+                options: [
+                    "A. 确保产品或服务在合适的时间、地点以合适的方式提供给消费者",
+                    "B. 向生产者和消费者提供市场信息和趋势",
+                    "C. 实现产品或服务从生产者向消费者的转移",
+                    "D. 提供资金便利"
+                ],
+                ans: 2,
+                core: "Chức năng cốt lõi của Logistics (物流功能) là thực hiện sự dịch chuyển vật lý của sản phẩm từ nơi sản xuất đến tay người tiêu dùng, tạo ra giá trị thời gian và không gian.",
+                breakdown: [
+                    "A. Sai: Đây là mục tiêu tổng thể của toàn bộ hoạt động quản trị Marketing.",
+                    "B. Sai: Đây là chức năng thu thập và cung cấp thông tin thị trường.",
+                    "C. Đúng: Định nghĩa trực tiếp về chức năng Logistics (vận chuyển, lưu kho từ nhà sản xuất đến người tiêu dùng).",
+                    "D. Sai: Đây là chức năng tài trợ/tiện ích tài chính (资金融通)."
+                ],
+                vocab: "物流功能 (wùliú gōngnéng): chức năng Logistics | 转移 (zhuǎnyí): dịch chuyển, chuyển giao"
+            },
+            {
+                id: 42, chapter: 5,
+                q: "市场定位的本质是什么？",
+                vi: "Bản chất của định vị thị trường (Market Positioning) là gì?",
+                options: [
+                    "A. 提高产品价格",
+                    "B. 扩大市场份额",
+                    "C. 塑造产品或品牌的独特价值",
+                    "D. 减少营销成本"
+                ],
+                ans: 2,
+                core: "Bản chất của định vị là kiến tạo giá trị độc đáo, khác biệt cho sản phẩm hoặc thương hiệu trong tâm trí khách hàng mục tiêu.",
+                breakdown: [
+                    "A. Sai: Định vị không đồng nghĩa với việc tăng giá.",
+                    "B. Sai: Mở rộng thị phần là mục tiêu kinh doanh, không phải bản chất định vị.",
+                    "C. Đúng: Kiến tạo giá trị độc đáo (塑造独特价值).",
+                    "D. Sai: Không nhằm mục đích giảm chi phí Marketing."
+                ],
+                vocab: "市场定位 (shìchǎng dìngwèi): định vị thị trường | 塑造 (sùzào): kiến tạo, xây dựng hình tượng"
+            },
+            {
+                id: 43, chapter: 8,
+                q: "市场营销的发展历程中，哪一个阶段强调了社会营销观念、绿色营销观念等新观念？",
+                vi: "Trong lịch sử phát triển Marketing, giai đoạn nào nhấn mạnh quan điểm Marketing xã hội, Marketing xanh?",
+                options: [
+                    "A. 发展期",
+                    "B. 成熟期",
+                    "C. 萌芽期",
+                    "D. 工业革命期"
+                ],
+                ans: 1,
+                core: "Giai đoạn chín muồi và đổi mới hiện đại (成熟期 - từ thập niên 80 đến nay) đề cao trách nhiệm xã hội, bảo vệ môi trường (绿色营销) và phát triển bền vững.",
+                breakdown: [
+                    "A. Sai: Giai đoạn phát triển (50s-70s) tập trung vào quản trị 4P.",
+                    "B. Đúng: Giai đoạn chín muồi (成熟期) xuất hiện Marketing xã hội, Marketing xanh, Marketing số.",
+                    "C. Sai: Giai đoạn manh nha đầu TK 20.",
+                    "D. Sai: Thời kỳ Cách mạng công nghiệp trọng sản xuất."
+                ],
+                vocab: "社会营销观念: quan điểm Marketing xã hội | 绿色营销 (lǜsè yíngxiāo): Marketing xanh"
+            },
+            {
+                id: 44, chapter: 4,
+                q: "在市场营销的研究方法中，哪种方法主要用于收集大量消费者的数据？",
+                vi: "Trong các phương pháp nghiên cứu Marketing, phương pháp nào chủ yếu dùng để thu thập dữ liệu từ số lượng lớn người tiêu dùng?",
+                options: [
+                    "A. 深度访谈",
+                    "B. 焦点小组讨论",
+                    "C. 问卷调查",
+                    "D. 案例研究"
+                ],
+                ans: 2,
+                core: "Khảo sát bằng bảng hỏi (问卷调查) là công cụ chuẩn hóa, chi phí hợp lý và dễ triển khai trên diện rộng để thu thập dữ liệu số lượng lớn.",
+                breakdown: [
+                    "A. Sai: Phỏng vấn sâu chỉ làm với số lượng ít người.",
+                    "B. Sai: Thảo luận nhóm tập trung (Focus Group) thường chỉ gồm 6–10 người.",
+                    "C. Đúng: Khảo sát bảng hỏi thu thập dữ liệu quy mô lớn.",
+                    "D. Sai: Nghiên cứu tình huống (Case study) đi sâu phân tích vài trường hợp điển hình."
+                ],
+                vocab: "问卷调查 (wènjuàn diàochá): khảo sát bằng bảng hỏi | 焦点小组讨论: thảo luận nhóm tập trung"
+            },
+            {
+                id: 45, chapter: 8,
+                q: "市场营销的核心是？",
+                vi: "Hạt nhân / Cốt lõi của Marketing là gì?",
+                options: [
+                    "A. 广告宣传",
+                    "B. 销售产品",
+                    "C. 提高品牌知名度",
+                    "D. 满足消费者需求"
+                ],
+                ans: 3,
+                core: "Mọi hoạt động Marketing đều xoay quanh điểm cốt lõi nhất là nhận diện và thỏa mãn nhu cầu của người tiêu dùng (满足消费者需求).",
+                breakdown: [
+                    "A. Sai: Quảng cáo chỉ là một công cụ.",
+                    "B. Sai: Bán hàng chỉ là một khâu cuối của quá trình.",
+                    "C. Sai: Nhận diện thương hiệu là mục tiêu trung gian.",
+                    "D. Đúng: Thỏa mãn nhu cầu người tiêu dùng là cốt lõi của Marketing."
+                ],
+                vocab: "核心 (héxīn): hạt nhân, cốt lõi | 满足需求 (mǎnzú xūqiú): thỏa mãn nhu cầu"
+            },
+            {
+                id: 46, chapter: 8,
+                q: "下列哪项不属于便利功能的一部分？",
+                vi: "Mục nào sau đây KHÔNG thuộc chức năng hỗ trợ / tạo thuận lợi (Facilitating Functions) của Marketing?",
+                options: [
+                    "A. 资金融通",
+                    "B. 风险承担",
+                    "C. 信息沟通",
+                    "D. 市场调研"
+                ],
+                ans: 3,
+                core: "Chức năng hỗ trợ trao đổi & logistics (便利功能) gồm 4 phần: Tài trợ vốn (资金融通), Chịu rủi ro (风险承担), Truyền thông thông tin (信息沟通) và Phân cấp chuẩn hóa sản phẩm (产品分级和标准化).",
+                breakdown: [
+                    "A. Thuộc chức năng hỗ trợ.",
+                    "B. Thuộc chức năng hỗ trợ.",
+                    "C. Thuộc chức năng hỗ trợ.",
+                    "D. Đúng (Không thuộc nhóm 4 chức năng hỗ trợ này): Nghiên cứu thị trường là hoạt động phân tích trước khi lập kế hoạch."
+                ],
+                vocab: "便利功能 (biànlì gōngnéng): chức năng tạo thuận lợi | 资金融通 (zījīn róngtōng): lưu thông/tài trợ vốn"
+            },
+            {
+                id: 47, chapter: 8,
+                q: "市场营销管理的主要任务不包含以下哪一项？",
+                vi: "Nhiệm vụ chính của quản trị Marketing KHÔNG bao gồm mục nào dưới đây?",
+                options: [
+                    "A. 提高生产效率",
+                    "B. 分析市场机会",
+                    "C. 制定市场营销策略",
+                    "D. 执行市场营销计划"
+                ],
+                ans: 0,
+                core: "Quản trị Marketing gồm: Phân tích cơ hội thị trường, Lựa chọn thị trường mục tiêu, Xây dựng chiến lược 4P, Thực thi và Kiểm soát kế hoạch. Nâng cao năng suất sản xuất thuộc quản trị sản xuất.",
+                breakdown: [
+                    "A. Đúng (Không thuộc nhiệm vụ của quản trị Marketing).",
+                    "B. Là nhiệm vụ của quản trị Marketing.",
+                    "C. Là nhiệm vụ của quản trị Marketing.",
+                    "D. Là nhiệm vụ của quản trị Marketing."
+                ],
+                vocab: "市场营销管理: quản trị Marketing | 执行计划 (zhíxíng jìhuà): thực thi kế hoạch"
+            },
+            {
+                id: 48, chapter: 5,
+                q: "关于目标市场的选择，下列描述错误的是？",
+                vi: "Về việc lựa chọn thị trường mục tiêu, mô tả nào sau đây là SAI?",
+                options: [
+                    "A. 根据市场分析的结果选择适合企业的目标市场",
+                    "B. 目标市场可以根据地理区域、人口统计特征等进行细分",
+                    "C. 目标市场的选择无需考虑竞争程度",
+                    "D. 企业需要确定目标市场的规模和增长潜力"
+                ],
+                ans: 2,
+                core: "Khi đánh giá và chọn thị trường mục tiêu, doanh nghiệp BẮT BUỘC phải xem xét 3 yếu tố: Quy mô & tăng trưởng, Mức độ hấp dẫn (áp lực cạnh tranh), và Mục tiêu/nguồn lực của doanh nghiệp.",
+                breakdown: [
+                    "A. Mô tả đúng.",
+                    "B. Mô tả đúng.",
+                    "C. Đúng (Mô tả sai): Phải phân tích kỹ mức độ cạnh tranh trước khi chọn thị trường.",
+                    "D. Mô tả đúng."
+                ],
+                vocab: "竞争程度 (jìngzhēng chéngdù): mức độ cạnh tranh | 增长潜力 (zēngzhǎng qiánlì): tiềm năng tăng trưởng"
+            },
+            {
+                id: 49, chapter: 8,
+                q: "在制定营销组合策略时，下列哪一项不属于其中？",
+                vi: "Khi xây dựng chiến lược tổ hợp Marketing (4P), mục nào sau đây KHÔNG thuộc trong đó?",
+                options: [
+                    "A. 产品策略",
+                    "B. 财务策略",
+                    "C. 定价策略",
+                    "D. 渠道策略"
+                ],
+                ans: 1,
+                core: "Tổ hợp Marketing gồm Sản phẩm, Giá, Kênh phân phối và Xúc tiến. Chiến lược tài chính (财务策略) thuộc quản trị tài chính doanh nghiệp.",
+                breakdown: [
+                    "A. Thuộc 4P.",
+                    "B. Đúng (Không thuộc 4P).",
+                    "C. Thuộc 4P.",
+                    "D. Thuộc 4P."
+                ],
+                vocab: "财务策略 (cáiwù cèlüè): chiến lược tài chính"
+            },
+            {
+                id: 50, chapter: 2,
+                q: "市场营销环境分析的意义不包括以下哪一项？",
+                vi: "Ý nghĩa của việc phân tích môi trường Marketing KHÔNG bao gồm mục nào dưới đây?",
+                options: [
+                    "A. 帮助企业了解市场机会和威胁",
+                    "B. 提高企业的生产效率",
+                    "C. 帮助企业制定市场营销策略",
+                    "D. 提高企业的市场竞争力"
+                ],
+                ans: 1,
+                core: "Phân tích môi trường giúp nhận diện cơ hội/thách thức (O & T), từ đó điều chỉnh chiến lược Marketing và nâng cao năng lực cạnh tranh, chứ không trực tiếp cải thiện hiệu suất dây chuyền sản xuất.",
+                breakdown: [
+                    "A. Đúng ý nghĩa.",
+                    "B. Đúng (Không phải ý nghĩa trực tiếp của phân tích môi trường Marketing).",
+                    "C. Đúng ý nghĩa.",
+                    "D. Đúng ý nghĩa."
+                ],
+                vocab: "市场机会和威胁: cơ hội và thách thức thị trường | 市场竞争力: năng lực cạnh tranh thị trường"
+            },
+            {
+                id: 51, chapter: 2,
+                q: "关于政治法律环境对市场营销活动的影响，下列说法错误的是？",
+                vi: "Về ảnh hưởng của môi trường chính trị pháp luật đối với hoạt động Marketing, phát biểu nào sau đây SAI?",
+                options: [
+                    "A. 法律法规只对企业产生限制作用",
+                    "B. 政治稳定是开展市场营销的基础",
+                    "C. 法律法规可以用来保护企业权益",
+                    "D. 政策变化会影响企业的市场营销决策"
+                ],
+                ans: 0,
+                core: "Pháp luật vừa có tác dụng quản lý/điều tiết hành vi kinh doanh không lành mạnh, vừa bảo vệ quyền lợi hợp pháp của doanh nghiệp (sở hữu trí tuệ, cạnh tranh công bằng) và người tiêu dùng.",
+                breakdown: [
+                    "A. Đúng (Phát biểu sai): Pháp luật không CHỈ hạn chế mà còn bảo vệ và tạo hành lang phát triển.",
+                    "B. Phát biểu đúng.",
+                    "C. Phát biểu đúng.",
+                    "D. Phát biểu đúng."
+                ],
+                vocab: "政治法律环境: môi trường chính trị pháp luật | 保护企业权益: bảo vệ quyền lợi doanh nghiệp"
+            },
+            {
+                id: 52, chapter: 2,
+                q: "在分析社会文化环境时，哪个因素不会直接影响消费者的购买行为？",
+                vi: "Khi phân tích môi trường văn hóa xã hội, yếu tố nào KHÔNG thuộc nhóm này để tác động trực tiếp?",
+                options: [
+                    "A. 人口因素",
+                    "B. 文化因素",
+                    "C. 社会阶层",
+                    "D. 科技发展水平"
+                ],
+                ans: 3,
+                core: "Trình độ phát triển khoa học công nghệ (科技发展水平) thuộc môi trường Công nghệ (Technological - chữ T trong PEST), không thuộc môi trường Văn hóa - Xã hội.",
+                breakdown: [
+                    "A. Liên quan mật thiết đến nhân khẩu - xã hội.",
+                    "B. Thuộc môi trường văn hóa xã hội.",
+                    "C. Thuộc môi trường văn hóa xã hội.",
+                    "D. Đúng (Thuộc môi trường công nghệ)."
+                ],
+                vocab: "社会文化环境: môi trường văn hóa xã hội | 科技发展水平: trình độ phát triển khoa học công nghệ"
+            },
+            {
+                id: 53, chapter: 3,
+                q: "关于产业购买决策参与者，下列说法错误的是？",
+                vi: "Về những người tham gia quyết định mua trong thị trường công nghiệp (B2B), phát biểu nào SAI?",
+                options: [
+                    "A. 使用者指实际使用产品或服务的人员",
+                    "B. 决策者通常为企业高层管理人员",
+                    "C. 影响者仅限于技术专家",
+                    "D. 采购者负责具体采购工作"
+                ],
+                ans: 2,
+                core: "Người ảnh hưởng (影响者) trong trung tâm mua B2B có thể là chuyên gia kỹ thuật, nhân viên tài chính, bộ phận sản xuất hoặc thậm chí là người sử dụng trực tiếp chứ KHÔNG chỉ giới hạn ở chuyên gia kỹ thuật.",
+                breakdown: [
+                    "A. Phát biểu đúng (Users).",
+                    "B. Phát biểu đúng (Deciders).",
+                    "C. Đúng (Phát biểu sai): Từ '仅限于' (chỉ giới hạn ở) là sai.",
+                    "D. Phát biểu đúng (Buyers)."
+                ],
+                vocab: "参与者 (cānyùzhě): người tham gia | 影响者 (yǐngxiǎngzhě): người gây ảnh hưởng"
+            },
+            {
+                id: 54, chapter: 3,
+                q: "产业购买决策过程中，第一步是什么？",
+                vi: "Trong quy trình ra quyết định mua của tổ chức (B2B), bước đầu tiên là gì?",
+                options: [
+                    "A. 确认需求",
+                    "B. 寻找供应商",
+                    "C. 确定产品规格",
+                    "D. 征求供应建议书"
+                ],
+                ans: 0,
+                core: "Quy trình mua B2B bắt đầu bằng việc Nhận biết/Xác nhận nhu cầu (确认需求), sau đó mới mô tả khái quát nhu cầu, xác định quy cách sản phẩm (确定产品规格), tìm kiếm nhà cung cấp...",
+                breakdown: [
+                    "A. Đúng: Xác nhận nhu cầu là bước 1.",
+                    "B. Sai: Tìm nhà cung cấp là bước 4.",
+                    "C. Sai: Xác định quy cách sản phẩm là bước 3.",
+                    "D. Sai: Mời chào hàng/đề xuất cung ứng là bước 5."
+                ],
+                vocab: "确认需求 (quèrèn xūqiú): xác nhận nhu cầu | 供应商 (gōngyìngshāng): nhà cung cấp"
+            },
+            {
+                id: 55, chapter: 3,
+                q: "在消费者购买决策过程中，哪个阶段涉及对不同方案进行评估和比较？",
+                vi: "Trong quy trình quyết định mua của người tiêu dùng, giai đoạn nào liên quan đến việc đánh giá và so sánh các phương án khác nhau?",
+                options: [
+                    "A. 确认问题",
+                    "B. 信息收集",
+                    "C. 方案评价",
+                    "D. 购买决策"
+                ],
+                ans: 2,
+                core: "Sau khi thu thập thông tin về các thương hiệu/sản phẩm, người tiêu dùng bước vào giai đoạn Đánh giá phương án (方案评价) để so sánh ưu nhược điểm.",
+                breakdown: [
+                    "A. Bước 1: Nhận biết nhu cầu.",
+                    "B. Bước 2: Tìm kiếm thông tin.",
+                    "C. Đúng: Bước 3 - Đánh giá và so sánh các phương án.",
+                    "D. Bước 4: Ra quyết định mua."
+                ],
+                vocab: "评估和比较 (pínggū hé bǐjiào): đánh giá và so sánh"
+            },
+            {
+                id: 56, chapter: 3,
+                q: "下列哪一项不是影响消费者购买行为的心理因素？",
+                vi: "Mục nào sau đây KHÔNG phải là yếu tố tâm lý ảnh hưởng đến hành vi mua của người tiêu dùng?",
+                options: [
+                    "A. 动机",
+                    "B. 知觉",
+                    "C. 学习",
+                    "D. 家庭收入"
+                ],
+                ans: 3,
+                core: "4 yếu tố tâm lý (心理因素) gồm: Động cơ (动机), Nhận thức/Tri giác (知觉), Học hỏi/Kinh nghiệm (学习), Niềm tin và thái độ (信念与态度). Thu nhập gia đình thuộc yếu tố kinh tế/cá nhân.",
+                breakdown: [
+                    "A. Thuộc yếu tố tâm lý (Motivation).",
+                    "B. Thuộc yếu tố tâm lý (Perception).",
+                    "C. Thuộc yếu tố tâm lý (Learning).",
+                    "D. Đúng (Không thuộc tâm lý): Thu nhập gia đình là yếu tố kinh tế."
+                ],
+                vocab: "心理因素 (xīnlǐ yīnsù): yếu tố tâm lý | 动机 (dòngjī): động cơ | 知觉 (zhījué): tri giác"
+            },
+            {
+                id: 57, chapter: 3,
+                q: "产业市场的需求通常缺乏什么？",
+                vi: "Nhu cầu của thị trường công nghiệp (B2B) thường thiếu tính chất gì?",
+                options: [
+                    "A. 弹性",
+                    "B. 波动性",
+                    "C. 稳定性",
+                    "D. 派生性"
+                ],
+                ans: 0,
+                core: "Nhu cầu B2B thường thiếu độ co giãn theo giá (缺乏弹性 - Inelastic demand), nghĩa là trong ngắn hạn dù giá nguyên liệu tăng hay giảm thì lượng mua của doanh nghiệp cũng ít thay đổi.",
+                breakdown: [
+                    "A. Đúng: 缺乏弹性 (Thiếu tính co giãn theo giá).",
+                    "B. Sai: Thị trường B2B có tính biến động rất mạnh (nhiệu ứng gia tốc).",
+                    "C. Sai: Không mang tính ổn định cao.",
+                    "D. Sai: Thị trường B2B có tính phái sinh rất rõ rệt."
+                ],
+                vocab: "缺乏弹性 (quēfá tánxìng): thiếu tính co giãn"
+            },
+            {
+                id: 58, chapter: 3,
+                q: "哪种类型的产业购买行为需要进行大量的市场调研和供应商评估？",
+                vi: "Loại hình hành vi mua B2B nào đòi hỏi phải nghiên cứu thị trường và đánh giá nhà cung cấp với khối lượng lớn?",
+                options: [
+                    "A. 直接重购",
+                    "B. 修正重购",
+                    "C. 新购",
+                    "D. 租赁"
+                ],
+                ans: 2,
+                core: "Mua mới (新购 - New Task) là lần đầu doanh nghiệp mua sản phẩm/dịch vụ phức tạp, rủi ro cao nên phải khảo sát thị trường và thẩm định nhà cung cấp rất kỹ.",
+                breakdown: [
+                    "A. Sai: Mua lặp lại trực tiếp không cần khảo sát lại.",
+                    "B. Sai: Mua lặp lại có điều chỉnh chỉ cần đánh giá bổ sung ở mức độ vừa phải.",
+                    "C. Đúng: Mua mới (新购) tốn nhiều công sức nghiên cứu nhất.",
+                    "D. Sai: Thuê tài sản."
+                ],
+                vocab: "供应商评估 (gōngyìngshāng pínggū): đánh giá nhà cung cấp"
+            },
+            {
+                id: 59, chapter: 3,
+                q: "在消费者购买决策过程中，如果消费者对自己的购买决策不满意，他们可能会采取什么行动？",
+                vi: "Trong hành vi sau mua, nếu người tiêu dùng không hài lòng với quyết định mua của mình, họ có thể thực hiện hành động gì?",
+                options: [
+                    "A. 重复购买",
+                    "B. 向他人推荐",
+                    "C. 退货或换货",
+                    "D. 不采取任何行动"
+                ],
+                ans: 2,
+                core: "Khi không hài lòng sau mua, người tiêu dùng có thể phản ứng công khai như yêu cầu trả hàng, đổi hàng (退货或换货), khiếu nại hoặc truyền miệng tiêu cực.",
+                breakdown: [
+                    "A. Sai: Mua lặp lại chỉ xảy ra khi hài lòng.",
+                    "B. Sai: Giới thiệu cho người khác chỉ xảy ra khi hài lòng.",
+                    "C. Đúng: Trả hàng hoặc đổi hàng (退货或换货).",
+                    "D. Sai: Khách hàng thường có xu hướng phản hồi hoặc ngừng mua."
+                ],
+                vocab: "退货或换货 (tuìhuò huò huànhuò): trả hàng hoặc đổi hàng"
+            },
+            {
+                id: 60, chapter: 3,
+                q: "产业市场的购买者之间常常存在的关系是什么？",
+                vi: "Giữa bên mua và bên bán trong thị trường công nghiệp (B2B) thường tồn tại mối quan hệ gì?",
+                options: [
+                    "A. 竞争关系",
+                    "B. 互惠购买",
+                    "C. 单向依赖",
+                    "D. 无关联"
+                ],
+                ans: 1,
+                core: "Trong thị trường B2B thường tồn tại hình thức Mua bán hỗ tương / có đi có lại (互惠购买 - Reciprocity), tức là doanh nghiệp ưu tiên chọn nhà cung cấp nào cũng mua sản phẩm của mình.",
+                breakdown: [
+                    "A. Sai: Đây là quan hệ giữa người mua và nhà cung cấp đối tác.",
+                    "B. Đúng: 互惠购买 (Mua bán hỗ tương/có đi có lại) là đặc điểm phổ biến trong B2B.",
+                    "C. Sai: Thường là hợp tác đôi bên cùng có lợi.",
+                    "D. Sai: Có mối liên kết chặt chẽ."
+                ],
+                vocab: "互惠购买 (hùhuì gòumǎi): mua bán hỗ tương (có đi có lại)"
+            },
+            {
+                id: 61, chapter: 4,
+                q: "总市场潜量评估的方法不包括？",
+                vi: "Phương pháp đánh giá tổng tiềm năng thị trường KHÔNG bao gồm phương pháp nào?",
+                options: [
+                    "A. 连锁比率法",
+                    "B. 购买力指数法",
+                    "C. 市场累加法",
+                    "D. 时间序列分析法"
+                ],
+                ans: 3,
+                core: "Đánh giá tổng tiềm năng thị trường thường dùng Phương pháp tỷ lệ chuỗi (连锁比率法), Phương pháp chỉ số sức mua (购买力指数法), Phương pháp cộng dồn thị trường (市场累加法). Phân tích chuỗi thời gian dùng để dự báo xu hướng tương lai dựa trên dữ liệu lịch sử.",
+                breakdown: [
+                    "A. Thuộc phương pháp ước tính tiềm năng thị trường (Chain-ratio method).",
+                    "B. Thuộc phương pháp ước tính tiềm năng thị trường theo vùng (Buying Power Index).",
+                    "C. Thuộc phương pháp ước tính tiềm năng thị trường B2B (Market-buildup method).",
+                    "D. Đúng (Không thuộc nhóm này): 时间序列分析法 là phương pháp dự báo định lượng theo chuỗi thời gian."
+                ],
+                vocab: "总市场潜量: tổng tiềm năng thị trường | 连锁比率法: phương pháp tỷ lệ chuỗi"
+            },
+            {
+                id: 62, chapter: 4,
+                q: "区域市场潜量评估中，哪种方法通过抽取一定比例的样本来推断整个区域的情况？",
+                vi: "Trong đánh giá tiềm năng thị trường khu vực, phương pháp nào rút ra một tỷ lệ mẫu nhất định để suy rộng cho toàn khu vực?",
+                options: [
+                    "A. 市场累加法",
+                    "B. 抽样调查法",
+                    "C. 连锁比率法",
+                    "D. 类比法"
+                ],
+                ans: 1,
+                core: "Phương pháp điều tra chọn mẫu (抽样调查法) khảo sát một nhóm mẫu đại diện rồi suy luận ra tổng thể quy mô thị trường của khu vực đó.",
+                breakdown: [
+                    "A. Sai: Cộng dồn tất cả người mua tiềm năng trong từng khu vực.",
+                    "B. Đúng: Điều tra chọn mẫu (抽样调查法).",
+                    "C. Sai: Nhân liên tiếp các tỷ lệ phần trăm từ tổng dân số.",
+                    "D. Sai: So sánh tương đồng với một khu vực khác đã biết số liệu."
+                ],
+                vocab: "抽样调查法 (chōuyàng diàocháfǎ): phương pháp điều tra chọn mẫu"
+            },
+            {
+                id: 63, chapter: 4,
+                q: "行业销售额和市场占有率分析中，企业A的市场占有率为20%，竞争对手B为30%，这表明：",
+                vi: "Trong phân tích doanh số ngành và thị phần, doanh nghiệp A chiếm 20% thị phần, đối thủ B chiếm 30%, điều này cho thấy:",
+                options: [
+                    "A. 企业A需要提高产品质量",
+                    "B. 企业A需要改进其价格策略",
+                    "C. 企业A需要分析差距产生的原因",
+                    "D. 以上所有选项"
+                ],
+                ans: 2,
+                core: "Chỉ số thị phần thấp hơn đối thủ (20% so với 30%) là dấu hiệu cảnh báo, việc đầu tiên doanh nghiệp A cần làm là phân tích nguyên nhân tạo ra khoảng cách đó (分析差距产生的原因) trước khi vội vàng sửa giá hay sản phẩm.",
+                breakdown: [
+                    "A. Chưa chắc nguyên nhân nằm ở chất lượng.",
+                    "B. Chưa chắc nguyên nhân nằm ở giá cả.",
+                    "C. Đúng: Phải phân tích nguyên nhân dẫn đến sự chênh lệch thị phần.",
+                    "D. Sai vì A và B chỉ là giả định chưa được kiểm chứng."
+                ],
+                vocab: "市场占有率 (shìchǎng zhànyǒulǜ): thị phần | 分析差距: phân tích khoảng cách/chênh lệch"
+            },
+            {
+                id: 64, chapter: 4,
+                q: "市场需求预测的概念是？",
+                vi: "Khái niệm dự báo nhu cầu thị trường (Market Demand Forecasting) là gì?",
+                options: [
+                    "A. 对未来市场需求的估计",
+                    "B. 当前市场需求的测量",
+                    "C. 消费者购买行为的分析",
+                    "D. 市场份额的计算"
+                ],
+                ans: 0,
+                core: "Dự báo (预测) là việc ước tính quy mô và xu hướng nhu cầu thị trường trong tương lai dựa trên dữ liệu và giả định môi trường Marketing.",
+                breakdown: [
+                    "A. Đúng: Ước tính nhu cầu thị trường tương lai.",
+                    "B. Sai: Đây là đo lường nhu cầu hiện tại (市场需求测量).",
+                    "C. Sai: Đây là phân tích hành vi người tiêu dùng.",
+                    "D. Sai: Đây là tính toán thị phần."
+                ],
+                vocab: "市场需求预测: dự báo nhu cầu thị trường | 估计 (gūjì): ước tính"
+            },
+            {
+                id: 65, chapter: 4,
+                q: "市场需求预测的重要性不包括？",
+                vi: "Tầm quan trọng của dự báo nhu cầu thị trường KHÔNG bao gồm mục nào?",
+                options: [
+                    "A. 战略规划",
+                    "B. 资源分配",
+                    "C. 提高生产效率",
+                    "D. 风险管理"
+                ],
+                ans: 2,
+                core: "Dự báo nhu cầu phục vụ hoạch định chiến lược, phân bổ nguồn lực ngân sách và quản trị rủi ro tồn kho/thiếu hàng, không trực tiếp nâng cao hiệu suất vận hành máy móc sản xuất.",
+                breakdown: [
+                    "A. Thuộc tầm quan trọng của dự báo.",
+                    "B. Thuộc tầm quan trọng của dự báo.",
+                    "C. Đúng (Không thuộc nhóm này).",
+                    "D. Thuộc tầm quan trọng của dự báo."
+                ],
+                vocab: "资源分配 (zīyuán fēnpèi): phân bổ nguồn lực | 风险管理: quản trị rủi ro"
+            },
+            {
+                id: 66, chapter: 4,
+                q: "下列哪种方法属于定性预测方法？",
+                vi: "Phương pháp nào sau đây thuộc phương pháp dự báo định tính (Qualitative Forecasting)?",
+                options: [
+                    "A. 时间序列分析法",
+                    "B. 回归分析法",
+                    "C. 专家意见法",
+                    "D. 计量经济模型法"
+                ],
+                ans: 2,
+                core: "Phương pháp ý kiến chuyên gia (专家意见法 - bao gồm phương pháp Delphi) dựa vào kinh nghiệm và phán đoán chủ quan của chuyên gia nên là dự báo định tính.",
+                breakdown: [
+                    "A. Sai: Phương pháp định lượng.",
+                    "B. Sai: Phương pháp định lượng (Hồi quy).",
+                    "C. Đúng: Phương pháp ý kiến chuyên gia là định tính.",
+                    "D. Sai: Phương pháp định lượng (Mô hình kinh tế lượng)."
+                ],
+                vocab: "定性预测 (dìngxìng yùcè): dự báo định tính | 专家意见法: phương pháp ý kiến chuyên gia"
+            },
+            {
+                id: 67, chapter: 5,
+                q: "目标市场选择策略中，哪种策略适用于企业资源有限且希望专注于特定市场的情况？",
+                vi: "Trong các chiến lược lựa chọn thị trường mục tiêu, chiến lược nào phù hợp khi doanh nghiệp có nguồn lực hạn chế và muốn tập trung vào một thị trường cụ thể?",
+                options: [
+                    "A. 无差异市场营销",
+                    "B. 密集性市场营销",
+                    "C. 差异性市场营销",
+                    "D. 综合性市场营销"
+                ],
+                ans: 1,
+                core: "Marketing tập trung (密集性市场营销 - Concentrated Marketing) dồn toàn bộ nguồn lực vào một hoặc vài phân khúc ngách, rất phù hợp với doanh nghiệp vừa và nhỏ có nguồn lực hạn chế.",
+                breakdown: [
+                    "A. Sai: Marketing không phân biệt (đánh toàn thị trường với 1 sản phẩm, cần nguồn lực lớn).",
+                    "B. Đúng: Marketing tập trung (密集性市场营销).",
+                    "C. Sai: Marketing phân biệt (thiết kế nhiều sản phẩm cho nhiều phân khúc, chi phí rất cao).",
+                    "D. Sai: Không phải thuật ngữ chuẩn trong 3 chiến lược chọn thị trường mục tiêu."
+                ],
+                vocab: "密集性市场营销 (mìjíxìng shìchǎng yíngxiāo): Marketing tập trung"
+            },
+            {
+                id: 68, chapter: 5,
+                q: "在市场定位过程中，下列哪一项不是有效的市场定位应具备的特点？",
+                vi: "Trong quá trình định vị thị trường, mục nào sau đây KHÔNG phải là đặc điểm cần có của một định vị/phân khúc hiệu quả?",
+                options: [
+                    "A. 可衡量性",
+                    "B. 可赢利性",
+                    "C. 可进入性",
+                    "D. 高价格定位"
+                ],
+                ans: 3,
+                core: "Các tiêu chí đánh giá tính hiệu quả của phân khúc/định vị gồm: Đo lường được (可衡量性), Có khả năng sinh lời (可赢利性), Tiếp cận được (可进入性), Khác biệt (差异性). Định vị không nhất thiết phải là giá cao.",
+                breakdown: [
+                    "A. Là đặc điểm cần có (Measurable).",
+                    "B. Là đặc điểm cần có (Profitable).",
+                    "C. Là đặc điểm cần có (Accessible).",
+                    "D. Đúng (Không bắt buộc): Có thể định vị giá rẻ, bình dân hoặc cao cấp tùy chiến lược."
+                ],
+                vocab: "可衡量性: tính đo lường được | 可赢利性: tính sinh lời | 可进入性: tính khả thi tiếp cận"
+            },
+            {
+                id: 69, chapter: 6,
+                q: "品牌名称策略中，哪种策略适合拥有多个不同类别的产品的企业？",
+                vi: "Trong chiến lược đặt tên thương hiệu, chiến lược nào phù hợp với doanh nghiệp sở hữu nhiều dòng sản phẩm thuộc các danh mục khác nhau?",
+                options: [
+                    "A. 分类品牌名称",
+                    "B. 个别品牌名称",
+                    "C. 统一品牌名称",
+                    "D. 混合品牌名称"
+                ],
+                ans: 1,
+                core: "Chiến lược thương hiệu cá biệt (个别品牌名称 - Individual Brand Names, như cách P&G dùng Tide, Pampers, Gillette) giúp mỗi dòng sản phẩm khác biệt có bản sắc riêng và không làm ảnh hưởng lẫn nhau nếu một sản phẩm gặp rủi ro.",
+                breakdown: [
+                    "A. Sai: Đặt tên theo nhóm/họ sản phẩm riêng biệt.",
+                    "B. Đúng: Đặt tên thương hiệu riêng lẻ cho từng sản phẩm (个别品牌名称).",
+                    "C. Sai: Dùng chung 1 tên thương hiệu duy nhất cho mọi sản phẩm.",
+                    "D. Sai: Kết hợp tên công ty và tên riêng sản phẩm."
+                ],
+                vocab: "个别品牌名称 (gèbié pǐnpái míngchēng): tên thương hiệu cá biệt"
+            },
+            {
+                id: 70, chapter: 6,
+                q: "品牌扩展策略中，将现有品牌扩展到新的产品类别被称为？",
+                vi: "Trong chiến lược mở rộng thương hiệu, việc đưa tên thương hiệu hiện có sang một danh mục sản phẩm hoàn toàn mới được gọi là gì?",
+                options: [
+                    "A. 产品线扩展",
+                    "B. 品牌延伸",
+                    "C. 多品牌策略",
+                    "D. 品牌再定位"
+                ],
+                ans: 1,
+                core: "Mở rộng thương hiệu sang danh mục sản phẩm mới gọi là Brand Extension (品牌延伸). Còn bổ sung hương vị/kích cỡ mới trong cùng danh mục cũ gọi là Mở rộng dòng sản phẩm (产品线扩展).",
+                breakdown: [
+                    "A. Sai: Mở rộng dòng sản phẩm (Line Extension - cùng loại sản phẩm).",
+                    "B. Đúng: Mở rộng thương hiệu sang ngành hàng mới (Brand Extension - 品牌延伸).",
+                    "C. Sai: Chiến lược đa thương hiệu trong cùng 1 ngành hàng.",
+                    "D. Sai: Tái định vị thương hiệu."
+                ],
+                vocab: "品牌延伸 (pǐnpái yánshēn): mở rộng thương hiệu | 产品线扩展: mở rộng dòng sản phẩm"
+            },
+            {
+                id: 71, chapter: 6,
+                q: "包装的作用不包括？",
+                vi: "Tác dụng của bao bì (Packaging) KHÔNG bao gồm mục nào?",
+                options: [
+                    "A. 保护产品",
+                    "B. 方便储运",
+                    "C. 提高产品质量",
+                    "D. 促进销售"
+                ],
+                ans: 2,
+                core: "Bao bì giúp bảo vệ sản phẩm khỏi hư hỏng, thuận tiện lưu kho vận chuyển và thu hút thúc đẩy bán hàng (người bán hàng thầm lặng), nhưng không thể tự làm thay đổi hay nâng cao chất lượng cốt lõi bên trong sản phẩm.",
+                breakdown: [
+                    "A. Là tác dụng cơ bản của bao bì.",
+                    "B. Là tác dụng cơ bản của bao bì.",
+                    "C. Đúng (Không phải tác dụng): Bao bì không làm tăng chất lượng lõi của sản phẩm.",
+                    "D. Là tác dụng Marketing của bao bì."
+                ],
+                vocab: "包装 (bāozhuāng): bao bì | 方便储运: thuận tiện lưu kho và vận chuyển"
+            },
+            {
+                id: 72, chapter: 6,
+                q: "客户关系管理系统的主要目的是？",
+                vi: "Mục đích chính của hệ thống Quản trị Quan hệ Khách hàng (CRM) là gì?",
+                options: [
+                    "A. 对客户进行分类、分级管理",
+                    "B. 提高客户满意度和忠诚度",
+                    "C. 定期与客户沟通互动",
+                    "D. 所有上述选项"
+                ],
+                ans: 3,
+                core: "Hệ thống CRM giúp phân loại/phân hạng khách hàng, duy trì tương tác định kỳ và tối đa hóa sự hài lòng cũng như lòng trung thành của khách hàng.",
+                breakdown: [
+                    "A. Đúng nhưng chưa đủ.",
+                    "B. Đúng nhưng chưa đủ.",
+                    "C. Đúng nhưng chưa đủ.",
+                    "D. Đúng: Bao gồm tất cả các mục tiêu trên."
+                ],
+                vocab: "客户关系管理系统 (CRM): hệ thống quản trị quan hệ khách hàng | 忠诚度: lòng trung thành"
+            },
+            {
+                id: 73, chapter: 6,
+                q: "售后服务不包括以下哪一项？",
+                vi: "Dịch vụ sau bán hàng (After-sales service) KHÔNG bao gồm mục nào dưới đây?",
+                options: [
+                    "A. 产品维修",
+                    "B. 退换货",
+                    "C. 技术支持",
+                    "D. 销售促进"
+                ],
+                ans: 3,
+                core: "Dịch vụ hậu mãi gồm bảo hành sửa chữa (产品维修), đổi trả hàng (退换货), hỗ trợ kỹ thuật (技术支持). Khuyến mãi/xúc tiến bán (销售促进) là công cụ kích cầu trước và trong khi bán.",
+                breakdown: [
+                    "A. Thuộc dịch vụ hậu mãi.",
+                    "B. Thuộc dịch vụ hậu mãi.",
+                    "C. Thuộc dịch vụ hậu mãi.",
+                    "D. Đúng (Không thuộc dịch vụ sau bán hàng)."
+                ],
+                vocab: "售后服务 (shòuhòu fúwù): dịch vụ sau bán hàng | 技术支持: hỗ trợ kỹ thuật"
+            },
+            {
+                id: 74, chapter: 6,
+                q: "无品牌策略通常用于哪种类型的产品？",
+                vi: "Chiến lược không thương hiệu (Unbranded / Generic strategy) thường áp dụng cho loại sản phẩm nào?",
+                options: [
+                    "A. 高端奢侈品",
+                    "B. 价格低廉、同质化程度高的产品",
+                    "C. 创新科技产品",
+                    "D. 高质量耐用产品"
+                ],
+                ans: 1,
+                core: "Chiến lược không gắn thương hiệu thường dùng cho các mặt hàng nguyên liệu thô, nông sản sơ chế, hàng tiêu dùng giá rẻ có tính đồng nhất cao (同质化程度高) để tiết kiệm chi phí xây dựng thương hiệu.",
+                breakdown: [
+                    "A. Sai: Hàng xa xỉ phụ thuộc tuyệt đối vào giá trị thương hiệu.",
+                    "B. Đúng: Sản phẩm giá rẻ, tính đồng nhất cao (như muối, đinh ốc, rau củ thô).",
+                    "C. Sai: Công nghệ đổi mới cần thương hiệu để bảo vệ uy tín và chất lượng.",
+                    "D. Sai: Hàng lâu bền cần thương hiệu để đảm bảo bảo hành."
+                ],
+                vocab: "无品牌策略: chiến lược không thương hiệu | 同质化 (tóngzhìhuà): đồng nhất hóa"
+            },
+            {
+                id: 75, chapter: 6,
+                q: "品牌重新定位的原因不包括？",
+                vi: "Nguyên nhân tái định vị thương hiệu (Brand Repositioning) KHÔNG bao gồm mục nào?",
+                options: [
+                    "A. 生产成本增加",
+                    "B. 市场环境变化",
+                    "C. 消费者需求改变",
+                    "D. 品牌形象受损"
+                ],
+                ans: 0,
+                core: "Doanh nghiệp tái định vị khi môi trường cạnh tranh thay đổi, thị hiếu khách hàng dịch chuyển hoặc hình ảnh thương hiệu cũ bị suy giảm. Tăng chi phí sản xuất sẽ được giải quyết bằng điều chỉnh giá hoặc tối ưu quy trình chứ không phải lý do tái định vị tâm trí.",
+                breakdown: [
+                    "A. Đúng (Không phải nguyên nhân tái định vị thương hiệu).",
+                    "B. Là nguyên nhân phổ biến.",
+                    "C. Là nguyên nhân phổ biến.",
+                    "D. Là nguyên nhân phổ biến."
+                ],
+                vocab: "品牌重新定位: tái định vị thương hiệu | 品牌形象受损: hình ảnh thương hiệu bị tổn hại"
+            },
+            {
+                id: 76, chapter: 6,
+                q: "包装设计需要考虑的因素不包括？",
+                vi: "Các yếu tố cần cân nhắc khi thiết kế bao bì KHÔNG bao gồm mục nào?",
+                options: [
+                    "A. 符合产品的特点和定位",
+                    "B. 便于运输、储存和使用",
+                    "C. 生产工艺复杂性",
+                    "D. 环保因素"
+                ],
+                ans: 2,
+                core: "Thiết kế bao bì cần phù hợp đặc tính/định vị sản phẩm, tiện lợi vận chuyển sử dụng và thân thiện môi trường (环保), chứ không cố tình làm phức tạp hóa quy trình sản xuất.",
+                breakdown: [
+                    "A. Yếu tố bắt buộc.",
+                    "B. Yếu tố bắt buộc.",
+                    "C. Đúng (Không phải yếu tố hướng tới khi thiết kế bao bì).",
+                    "D. Yếu tố ngày càng quan trọng (bao bì xanh)."
+                ],
+                vocab: "环保因素 (huánbǎo yīnsù): yếu tố bảo vệ môi trường"
+            },
+            {
+                id: 77, chapter: 8,
+                q: "以下哪种销售促进工具主要用于短期内刺激消费者购买？",
+                vi: "Công cụ xúc tiến bán (khuyến mãi) nào dưới đây chủ yếu dùng để kích thích người tiêu dùng mua hàng trong ngắn hạn?",
+                options: [
+                    "A. 赠品",
+                    "B. 公关活动",
+                    "C. 品牌建设",
+                    "D. 社交媒体推广"
+                ],
+                ans: 0,
+                core: "Quà tặng kèm (赠品 - Premiums/Gifts) là công cụ khuyến mãi trực tiếp tạo động lực mua ngay lập tức trong ngắn hạn.",
+                breakdown: [
+                    "A. Đúng: Quà tặng kèm thuộc công cụ khuyến mãi ngắn hạn.",
+                    "B. Sai: Hoạt động PR xây dựng hình ảnh dài hạn.",
+                    "C. Sai: Xây dựng thương hiệu mang tính chiến lược dài hạn.",
+                    "D. Sai: Quảng bá mạng xã hội thuộc truyền thông/quảng cáo."
+                ],
+                vocab: "赠品 (zèngpǐn): quà tặng kèm | 短期内刺激购买: kích thích mua hàng trong ngắn hạn"
+            },
+            {
+                id: 78, chapter: 8,
+                q: "在公共关系活动中，以下哪一项不是其主要目标？",
+                vi: "Trong hoạt động Quan hệ công chúng (PR), mục nào sau đây KHÔNG phải là mục tiêu chính?",
+                options: [
+                    "A. 提升品牌形象",
+                    "B. 提供即时销售提升",
+                    "C. 维护良好公众形象",
+                    "D. 处理危机事件"
+                ],
+                ans: 1,
+                core: "Mục tiêu của PR là nâng cao hình ảnh thương hiệu, duy trì quan hệ tốt với công chúng và xử lý khủng hoảng truyền thông. Tạo doanh số tức thì là nhiệm vụ của khuyến mãi (销售促进).",
+                breakdown: [
+                    "A. Là mục tiêu của PR.",
+                    "B. Đúng (Không phải mục tiêu chính của PR): PR tạo uy tín gián tiếp chứ không thúc đẩy doanh số tức thì.",
+                    "C. Là mục tiêu của PR.",
+                    "D. Là mục tiêu của PR (Xử lý khủng hoảng)."
+                ],
+                vocab: "公共关系 (gōnggòng guānxì): quan hệ công chúng (PR) | 处理危机事件: xử lý sự cố khủng hoảng"
+            },
+            {
+                id: 79, chapter: 8,
+                q: "人员推销的主要优势是什么？",
+                vi: "Ưu thế chính của Bán hàng cá nhân (Personal Selling) là gì?",
+                options: [
+                    "A. 可以直接与客户沟通",
+                    "B. 适用于大规模市场推广",
+                    "C. 成本低廉",
+                    "D. 不需要专业知识"
+                ],
+                ans: 0,
+                core: "Bán hàng trực tiếp cho phép giao tiếp mặt đối mặt hai chiều với khách hàng, linh hoạt điều chỉnh lời chào hàng theo phản ứng của khách.",
+                breakdown: [
+                    "A. Đúng: Có thể giao tiếp trực tiếp và tương tác ngay với khách hàng.",
+                    "B. Sai: Bán hàng cá nhân không phù hợp tiếp cận đại trà quy mô lớn (đó là ưu thế của quảng cáo).",
+                    "C. Sai: Chi phí trên mỗi lần tiếp xúc khách hàng rất cao.",
+                    "D. Sai: Đòi hỏi nhân viên bán hàng phải có kiến thức chuyên môn sâu."
+                ],
+                vocab: "人员推销 (rényuán tuīxiāo): bán hàng cá nhân | 直接沟通: giao tiếp trực tiếp"
+            },
+            {
+                id: 80, chapter: 7,
+                q: "企业在决定是否采用高价策略时，应考虑的因素不包括？",
+                vi: "Khi quyết định có áp dụng chiến lược giá cao hay không, yếu tố doanh nghiệp cần cân nhắc KHÔNG bao gồm mục nào?",
+                options: [
+                    "A. 产品的独特性和创新性",
+                    "B. 竞争对手的价格",
+                    "C. 目标客户的支付能力",
+                    "D. 企业的内部组织架构"
+                ],
+                ans: 3,
+                core: "Định giá cao cần dựa vào tính độc đáo của sản phẩm, giá của đối thủ và khả năng chi trả của khách hàng mục tiêu. Cơ cấu tổ chức nội bộ không liên quan đến mức giá bán ra thị trường.",
+                breakdown: [
+                    "A. Yếu tố quan trọng (Sản phẩm phải đủ khác biệt mới bán được giá cao).",
+                    "B. Yếu tố quan trọng (So sánh tương quan với đối thủ).",
+                    "C. Yếu tố quan trọng (Khách hàng phải đủ sức mua).",
+                    "D. Đúng (Không liên quan đến việc định giá)."
+                ],
+                vocab: "高价策略 (gāojià cèlüè): chiến lược giá cao | 支付能力: khả năng chi trả"
+            },
+            {
+                id: 81, chapter: 1,
+                q: "市场营销主要作用是什么？",
+                vi: "Vai trò chủ yếu của Marketing là gì?",
+                options: [
+                    "A. 提供售后服务",
+                    "B. 引导生产和消费",
+                    "C. 促进商品交换",
+                    "D. 减少交易风险"
+                ],
+                ans: 2,
+                core: "Theo tài liệu giáo trình gốc, chức năng/vai trò cơ bản nhất của Marketing trong nền kinh tế thị trường là kết nối cung cầu và thúc đẩy quá trình trao đổi hàng hóa (促进商品交换).",
+                breakdown: [
+                    "A. Sai: Chỉ là một hoạt động hỗ trợ sau bán.",
+                    "B. Sai: Có tác dụng định hướng nhưng cốt lõi của trao đổi thị trường là thúc đẩy lưu thông hàng hóa.",
+                    "C. Đúng: Thúc đẩy trao đổi hàng hóa (促进商品交换) là vai trò nền tảng.",
+                    "D. Sai: Giảm rủi ro chỉ là một phần của chức năng tiện ích."
+                ],
+                vocab: "促进商品交换 (cùjìn shāngpǐn jiāohuàn): thúc đẩy trao đổi hàng hóa"
+            },
+            {
+                id: 82, chapter: 1,
+                q: "市场营销学起源于哪个国家？",
+                vi: "Khoa học Marketing bắt nguồn từ quốc gia nào?",
+                options: [
+                    "A. 英国",
+                    "B. 德国",
+                    "C. 美国",
+                    "D. 日本"
+                ],
+                ans: 2,
+                core: "Môn học Marketing ra đời vào đầu thế kỷ 20 tại Hoa Kỳ (美国) trong bối cảnh sản xuất hàng hóa phát triển vượt bậc và cạnh tranh thị trường gay gắt.",
+                breakdown: [
+                    "A. Sai: Anh là nơi khởi nguồn Cách mạng công nghiệp nhưng không phải nơi khai sinh môn Marketing.",
+                    "B. Sai.",
+                    "C. Đúng: Hoa Kỳ (美国) là cái nôi của khoa học Marketing hiện đại.",
+                    "D. Sai: Nhật Bản tiếp thu và phát triển mạnh sau Thế chiến II."
+                ],
+                vocab: "起源于 (qǐyuányú): bắt nguồn từ"
+            },
+            {
+                id: 83, chapter: 1,
+                q: "以下哪项不是4C营销组合的内容？",
+                vi: "Mục nào sau đây KHÔNG phải là nội dung của tổ hợp Marketing 4C?",
+                options: [
+                    "A. 消费者 (Consumer)",
+                    "B. 产品 (Product)",
+                    "C. 成本 (Cost)",
+                    "D. 沟通 (Communication)"
+                ],
+                ans: 1,
+                core: "4C gồm: Consumer (Người tiêu dùng), Cost (Chi phí), Convenience (Tiện lợi), Communication (Giao tiếp). Product (Sản phẩm) thuộc 4P.",
+                breakdown: [
+                    "A. Thuộc 4C.",
+                    "B. Đúng (Không thuộc 4C): Product thuộc mô hình 4P.",
+                    "C. Thuộc 4C.",
+                    "D. Thuộc 4C."
+                ],
+                vocab: "便利 (biànlì): tiện lợi (Convenience)"
+            },
+            {
+                id: 84, chapter: 1,
+                q: "市场营销中的交换功能包括哪些方面？",
+                vi: "Chức năng trao đổi (Exchange Functions) trong Marketing bao gồm những khía cạnh nào?",
+                options: [
+                    "A. 购买和销售",
+                    "B. 包装和运输",
+                    "C. 市场分析和预测",
+                    "D. 客户服务和支持"
+                ],
+                ans: 0,
+                core: "Chức năng trao đổi (交换功能) trực tiếp thực hiện việc chuyển giao quyền sở hữu hàng hóa thông qua 2 hoạt động cốt lõi: Mua (购买) và Bán (销售).",
+                breakdown: [
+                    "A. Đúng: Mua và bán (购买和销售).",
+                    "B. Sai: Đóng gói và vận chuyển thuộc chức năng phân phối vật chất (物流功能).",
+                    "C. Sai: Phân tích và dự báo thuộc nghiên cứu thị trường.",
+                    "D. Sai: Dịch vụ hỗ trợ khách hàng."
+                ],
+                vocab: "交换功能 (jiāohuàn gōngnéng): chức năng trao đổi | 购买和销售: mua và bán"
+            },
+            {
+                id: 85, chapter: 1,
+                q: "品牌认知对于企业的重要性体现在哪里？",
+                vi: "Tầm quan trọng của nhận thức thương hiệu (Brand Awareness) đối với doanh nghiệp thể hiện ở đâu?",
+                options: [
+                    "A. 提高员工满意度",
+                    "B. 减少生产成本",
+                    "C. 增加供应商数量",
+                    "D. 提升产品销量"
+                ],
+                ans: 3,
+                core: "Nhận thức thương hiệu cao giúp khách hàng dễ dàng ghi nhớ, tin tưởng và lựa chọn sản phẩm, từ đó trực tiếp thúc đẩy tăng trưởng doanh số bán hàng.",
+                breakdown: [
+                    "A. Sai: Không liên quan trực tiếp đến sự hài lòng nhân viên.",
+                    "B. Sai: Không làm giảm chi phí sản xuất.",
+                    "C. Sai: Không nhằm tăng số lượng nhà cung cấp.",
+                    "D. Đúng: Thúc đẩy doanh số tiêu thụ sản phẩm (提升产品销量)."
+                ],
+                vocab: "品牌认知 (pǐnpái rènzhī): nhận thức thương hiệu | 提升产品销量: nâng cao lượng tiêu thụ sản phẩm"
+            },
+            {
+                id: 86, chapter: 1,
+                q: "以下哪个选项不是市场营销的研究对象？",
+                vi: "Phương án nào dưới đây KHÔNG phải là đối tượng nghiên cứu của Marketing?",
+                options: [
+                    "A. 市场",
+                    "B. 营销主体",
+                    "C. 营销环境",
+                    "D. 人力资源管理"
+                ],
+                ans: 3,
+                core: "Đối tượng nghiên cứu của Marketing xoay quanh thị trường, nhu cầu khách hàng, chủ thể Marketing (doanh nghiệp) và môi trường Marketing. Quản trị nhân sự là một chuyên ngành quản trị độc lập khác.",
+                breakdown: [
+                    "A. Là đối tượng nghiên cứu cốt lõi.",
+                    "B. Là đối tượng nghiên cứu.",
+                    "C. Là đối tượng nghiên cứu.",
+                    "D. Đúng (Không phải đối tượng nghiên cứu của Marketing)."
+                ],
+                vocab: "研究对象 (yánjiū duìxiàng): đối tượng nghiên cứu | 人力资源管理: quản trị nguồn nhân lực"
+            },
+            {
+                id: 87, chapter: 1,
+                q: "持续改进机制主要强调的是什么？",
+                vi: "Cơ chế cải tiến liên tục (Continuous Improvement Mechanism) chủ yếu nhấn mạnh điều gì?",
+                options: [
+                    "A. 不断提高产品质量",
+                    "B. 加强员工培训",
+                    "C. 不断调整经营策略以适应市场需求变化",
+                    "D. 优化内部流程"
+                ],
+                ans: 2,
+                core: "Trong bối cảnh Marketing, cơ chế cải tiến liên tục nhấn mạnh việc doanh nghiệp phải thường xuyên theo dõi phản hồi thị trường để điều chỉnh chiến lược kinh doanh thích ứng với sự biến đổi nhu cầu.",
+                breakdown: [
+                    "A. Sai: Chỉ tập trung vào chất lượng kỹ thuật.",
+                    "B. Sai: Chỉ tập trung vào đào tạo nhân sự.",
+                    "C. Đúng: Liên tục điều chỉnh chiến lược kinh doanh để thích ứng với thay đổi nhu cầu thị trường.",
+                    "D. Sai: Chỉ tập trung vào quy trình vận hành nội bộ."
+                ],
+                vocab: "持续改进机制: cơ chế cải tiến liên tục | 适应市场需求变化: thích ứng sự thay đổi nhu cầu thị trường"
+            },
+            {
+                id: 88, chapter: 1,
+                q: "市场营销中的部门协同指的是什么？",
+                vi: "Sự phối hợp liên phòng ban (Interfunctional Coordination) trong Marketing đề cập đến điều gì?",
+                options: [
+                    "A. 各部门之间相互独立运作",
+                    "B. 各部门共同为满足顾客需求而努力",
+                    "C. 主要由市场营销部门负责所有工作",
+                    "D. 强调财务部门的作用"
+                ],
+                ans: 1,
+                core: "Phối hợp liên phòng ban nghĩa là mọi bộ phận (R&D, Sản xuất, Tài chính, Bán hàng, CSKH) đều cùng chung mục tiêu phục vụ và thỏa mãn nhu cầu khách hàng.",
+                breakdown: [
+                    "A. Sai: Hoạt động độc lập tách rời là trái ngược với phối hợp.",
+                    "B. Đúng: Các phòng ban cùng nỗ lực vì mục tiêu chung là thỏa mãn khách hàng.",
+                    "C. Sai: Một mình phòng Marketing không thể tạo ra toàn bộ giá trị cho khách.",
+                    "D. Sai: Không chỉ nhấn mạnh riêng phòng tài chính."
+                ],
+                vocab: "部门协同 (bùmén xiétóng): phối hợp giữa các phòng ban"
+            },
+            {
+                id: 89, chapter: 2,
+                q: "SWOT分析中的“O”指的是什么？",
+                vi: "Chữ 'O' trong phân tích SWOT đề cập đến yếu tố nào?",
+                options: [
+                    "A. Opportunities (机会)",
+                    "B. Operations (操作)",
+                    "C. Objectives (目标)",
+                    "D. Organization (组织)"
+                ],
+                ans: 0,
+                core: "Mô hình SWOT: S - Strengths (Điểm mạnh), W - Weaknesses (Điểm yếu), O - Opportunities (Cơ hội), T - Threats (Thách thức).",
+                breakdown: [
+                    "A. Đúng: Opportunities (机会 - Cơ hội từ môi trường bên ngoài).",
+                    "B. Sai.",
+                    "C. Sai.",
+                    "D. Sai."
+                ],
+                vocab: "优势 (yōushì): điểm mạnh | 劣势 (lièshì): điểm yếu | 机会 (jīhuì): cơ hội | 威胁 (wēixié): thách thức"
+            },
+            {
+                id: 90, chapter: 2,
+                q: "微观环境中，哪一方通常不会直接影响企业的市场营销策略？",
+                vi: "Trong môi trường vi mô (Microenvironment), bên nào thường KHÔNG trực tiếp ảnh hưởng đến chiến lược Marketing của doanh nghiệp?",
+                options: [
+                    "A. 供应商",
+                    "B. 营销中介",
+                    "C. 竞争者",
+                    "D. 国际经济形势"
+                ],
+                ans: 3,
+                core: "Môi trường vi mô gồm các tác nhân gắn trực tiếp với doanh nghiệp: Nội bộ doanh nghiệp, Nhà cung cấp, Trung gian Marketing, Khách hàng, Đối thủ cạnh tranh, Công chúng. Tình hình kinh tế quốc tế thuộc môi trường vĩ mô.",
+                breakdown: [
+                    "A. Thuộc môi trường vi mô.",
+                    "B. Thuộc môi trường vi mô.",
+                    "C. Thuộc môi trường vi mô.",
+                    "D. Đúng (Thuộc môi trường vĩ mô - 宏观环境)."
+                ],
+                vocab: "微观环境 (wēiguān huánjìng): môi trường vi mô | 营销中介: trung gian Marketing"
+            },
+            {
+                id: 91, chapter: 2,
+                q: "在评估企业内部资源和能力时，以下哪一项不属于考虑范围？",
+                vi: "Khi đánh giá nguồn lực và năng lực nội bộ của doanh nghiệp, mục nào sau đây KHÔNG thuộc phạm vi xem xét?",
+                options: [
+                    "A. 人力资源",
+                    "B. 财务资源",
+                    "C. 技术资源",
+                    "D. 宏观经济环境"
+                ],
+                ans: 3,
+                core: "Nguồn lực nội bộ gồm Nhân lực, Tài chính, Công nghệ, Thương hiệu, Cơ sở vật chất. Môi trường kinh tế vĩ mô là yếu tố bên ngoài doanh nghiệp.",
+                breakdown: [
+                    "A. Thuộc nguồn lực nội bộ.",
+                    "B. Thuộc nguồn lực nội bộ.",
+                    "C. Thuộc nguồn lực nội bộ.",
+                    "D. Đúng (Là yếu tố môi trường bên ngoài)."
+                ],
+                vocab: "内部资源 (nèibù zīyuán): nguồn lực nội bộ | 宏观经济环境: môi trường kinh tế vĩ mô"
+            },
+            {
+                id: 92, chapter: 3,
+                q: "下列哪一项不属于产业市场的特点？",
+                vi: "Mục nào sau đây KHÔNG phải là đặc điểm của thị trường công nghiệp (B2B)?",
+                options: [
+                    "A. 购买者数量较少",
+                    "B. 购买规模较大",
+                    "C. 需求波动较小",
+                    "D. 需求具有派生性"
+                ],
+                ans: 2,
+                core: "Nhu cầu thị trường công nghiệp biến động RẤT LỚN (需求波动较大 - nguyên lý gia tốc), chứ không phải biến động nhỏ.",
+                breakdown: [
+                    "A. Là đặc điểm đúng của B2B.",
+                    "B. Là đặc điểm đúng của B2B.",
+                    "C. Đúng (Không phải đặc điểm B2B): Nhu cầu B2B biến động rất mạnh.",
+                    "D. Là đặc điểm đúng của B2B."
+                ],
+                vocab: "需求波动 (xūqiú bōdòng): biến động nhu cầu"
+            },
+            {
+                id: 93, chapter: 3,
+                q: "产业购买决策过程中，哪个阶段涉及到签订合同？",
+                vi: "Trong quy trình ra quyết định mua của tổ chức (B2B), giai đoạn nào liên quan đến việc ký kết hợp đồng?",
+                options: [
+                    "A. 确认需求",
+                    "B. 确定产品规格",
+                    "C. 签订合同",
+                    "D. 绩效评价"
+                ],
+                ans: 2,
+                core: "Sau khi lựa chọn được nhà cung cấp phù hợp, doanh nghiệp tiến hành đàm phán và ký kết hợp đồng cung ứng chính thức (签订合同 / 确定订货细节).",
+                breakdown: [
+                    "A. Bước 1: Xác nhận nhu cầu.",
+                    "B. Bước 3: Xác định quy cách sản phẩm.",
+                    "C. Đúng: Giai đoạn ký kết hợp đồng đặt hàng.",
+                    "D. Bước cuối: Đánh giá hiệu quả thực hiện của nhà cung cấp."
+                ],
+                vocab: "签订合同 (qiāndìng hétong): ký kết hợp đồng | 绩效评价: đánh giá hiệu quả"
+            },
+            {
+                id: 94, chapter: 3,
+                q: "组织市场的购买行为中，谁负责具体的采购工作？",
+                vi: "Trong hành vi mua của thị trường tổ chức, ai là người chịu trách nhiệm thực hiện công việc thu mua cụ thể?",
+                options: [
+                    "A. 使用者",
+                    "B. 采购者",
+                    "C. 影响者",
+                    "D. 决策者"
+                ],
+                ans: 1,
+                core: "Người mua (采购者 - Buyers) là người có quyền hạn chính thức lựa chọn nhà cung cấp và trực tiếp đàm phán, ký kết, thực hiện thủ tục thu mua.",
+                breakdown: [
+                    "A. Sai: Người sử dụng trực tiếp sản phẩm.",
+                    "B. Đúng: Nhân viên/bộ phận thu mua (采购者).",
+                    "C. Sai: Người đưa ra lời khuyên kỹ thuật/tiêu chuẩn.",
+                    "D. Sai: Người phê duyệt cuối cùng."
+                ],
+                vocab: "采购者 (cǎigòuzhě): người thu mua | 决策者: người ra quyết định"
+            },
+            {
+                id: 95, chapter: 3,
+                q: "产业市场的需求波动主要受哪些因素影响？",
+                vi: "Sự biến động nhu cầu của thị trường công nghiệp chủ yếu chịu ảnh hưởng bởi những yếu tố nào?",
+                options: [
+                    "A. 所有上述选项",
+                    "B. 宏观经济环境",
+                    "C. 技术进步",
+                    "D. 竞争状况"
+                ],
+                ans: 0,
+                core: "Biến động nhu cầu B2B chịu tác động tổng hợp từ chu kỳ kinh tế vĩ mô, tiến bộ công nghệ thay thế và tình hình cạnh tranh trên thị trường tiêu dùng cuối cùng.",
+                breakdown: [
+                    "A. Đúng: Tất cả các yếu tố B, C, D đều tác động mạnh.",
+                    "B. Đúng nhưng chưa đủ.",
+                    "C. Đúng nhưng chưa đủ.",
+                    "D. Đúng nhưng chưa đủ."
+                ],
+                vocab: "技术进步 (jìshù jìnbù): tiến bộ công nghệ | 竞争状况: tình hình cạnh tranh"
+            },
+            {
+                id: 96, chapter: 3,
+                q: "在消费者购买决策过程中，消费者如何获取信息？",
+                vi: "Trong quy trình ra quyết định mua của người tiêu dùng, họ thu thập thông tin bằng cách nào?",
+                options: [
+                    "A. 内部渠道 (如个人经验)",
+                    "B. 外部渠道 (如广告、网络搜索)",
+                    "C. A和B都是",
+                    "D. 以上都不是"
+                ],
+                ans: 2,
+                core: "Người tiêu dùng tìm kiếm thông tin từ cả nguồn bên trong (trí nhớ, kinh nghiệm cá nhân) và nguồn bên ngoài (người thân, quảng cáo, internet, trải nghiệm thực tế).",
+                breakdown: [
+                    "A. Đúng nhưng chưa đủ.",
+                    "B. Đúng nhưng chưa đủ.",
+                    "C. Đúng: Kết hợp cả kênh thông tin nội bộ và bên ngoài.",
+                    "D. Sai."
+                ],
+                vocab: "内部渠道: kênh nội bộ | 外部渠道: kênh bên ngoài | 个人经验: kinh nghiệm cá nhân"
+            },
+            {
+                id: 97, chapter: 3,
+                q: "产业市场购买者倾向于直接从哪里采购？",
+                vi: "Người mua trên thị trường công nghiệp (B2B) có xu hướng thu mua trực tiếp từ đâu?",
+                options: [
+                    "A. 中间商",
+                    "B. 生产厂家或供应商",
+                    "C. 公共机构",
+                    "D. 政府部门"
+                ],
+                ans: 1,
+                core: "Do mua với số lượng rất lớn và yêu cầu kỹ thuật đặc thù, các doanh nghiệp B2B thường mua trực tiếp từ nhà sản xuất hoặc nhà cung cấp gốc (直接采购) để tối ưu chi phí và bảo hành.",
+                breakdown: [
+                    "A. Sai: Hạn chế qua nhiều tầng trung gian để giảm chi phí.",
+                    "B. Đúng: Mua trực tiếp từ nhà sản xuất hoặc nhà cung cấp.",
+                    "C. Sai.",
+                    "D. Sai."
+                ],
+                vocab: "直接采购 (zhíjiē cǎigòu): thu mua trực tiếp | 生产厂家: nhà sản xuất"
+            },
+            {
+                id: 98, chapter: 3,
+                q: "企业在评估供应商时，考虑的标准不包括？",
+                vi: "Khi đánh giá nhà cung cấp, các tiêu chuẩn doanh nghiệp cân nhắc KHÔNG bao gồm mục nào?",
+                options: [
+                    "A. 产品质量",
+                    "B. 价格",
+                    "C. 交货期",
+                    "D. 供应商所在城市"
+                ],
+                ans: 3,
+                core: "Các tiêu chí cốt lõi đánh giá nhà cung cấp là Chất lượng sản phẩm, Giá cả, Thời gian giao hàng đúng hẹn (交货期) và Dịch vụ. Tên thành phố nơi đặt trụ sở không phải tiêu chuẩn quyết định.",
+                breakdown: [
+                    "A. Tiêu chuẩn cốt lõi.",
+                    "B. Tiêu chuẩn cốt lõi.",
+                    "C. Tiêu chuẩn cốt lõi.",
+                    "D. Đúng (Không phải tiêu chuẩn đánh giá)."
+                ],
+                vocab: "交货期 (jiāohuòqī): thời hạn giao hàng | 评估标准: tiêu chuẩn đánh giá"
+            },
+            {
+                id: 99, chapter: 2,
+                q: "下列哪一项不属于市场营销环境分析的方法？",
+                vi: "Mục nào sau đây KHÔNG thuộc các phương pháp phân tích môi trường Marketing?",
+                options: [
+                    "A. PEST分析法",
+                    "B. 波特五力模型分析法",
+                    "C. SWOT分析法",
+                    "D. ABC分类法"
+                ],
+                ans: 3,
+                core: "Phương pháp phân loại ABC (ABC分类法) là kỹ thuật quản trị hàng tồn kho và phân loại khách hàng theo nguyên lý Pareto 80/20, không phải phương pháp phân tích môi trường Marketing.",
+                breakdown: [
+                    "A. Phân tích môi trường vĩ mô.",
+                    "B. Phân tích môi trường ngành/cạnh tranh.",
+                    "C. Phân tích tổng hợp nội bộ và bên ngoài.",
+                    "D. Đúng (Phương pháp quản lý tồn kho/phân hạng khách hàng)."
+                ],
+                vocab: "ABC分类法: phương pháp phân loại ABC"
+            },
+            {
+                id: 100, chapter: 3,
+                q: "在消费者购买决策过程中，知觉是指？",
+                vi: "Trong hành vi người tiêu dùng, Tri giác / Nhận thức (Perception - 知觉) được hiểu là gì?",
+                options: [
+                    "A. 对外部刺激的选择、组织和解释的过程",
+                    "B. 消费者的购买动机",
+                    "C. 消费者的满意度水平",
+                    "D. 消费者的品牌忠诚度"
+                ],
+                ans: 0,
+                core: "Tri giác (知觉) là quá trình cá nhân tiếp nhận, chọn lọc, sắp xếp và diễn giải các thông tin/kích thích từ thế giới bên ngoài để tạo nên bức tranh có ý nghĩa.",
+                breakdown: [
+                    "A. Đúng: Định nghĩa chuẩn của Tri giác trong tâm lý học tiêu dùng.",
+                    "B. Sai: Đây là Động cơ (动机).",
+                    "C. Sai: Đây là Mức độ hài lòng (满意度).",
+                    "D. Sai: Đây là Lòng trung thành thương hiệu."
+                ],
+                vocab: "外部刺激 (wàibù cìjī): kích thích bên ngoài | 选择、组织和解释: chọn lọc, tổ chức và diễn giải"
+            },
+            {
+                id: 101, chapter: 4,
+                q: "在市场需求预测步骤中，最后一步是什么？",
+                vi: "Trong các bước dự báo nhu cầu thị trường, bước cuối cùng là gì?",
+                options: [
+                    "A. 确定预测目标",
+                    "B. 收集数据",
+                    "C. 制定营销策略",
+                    "D. 选择预测方法"
+                ],
+                ans: 2,
+                core: "Sau khi xác định mục tiêu, thu thập dữ liệu, chọn phương pháp và tính toán ra kết quả dự báo, bước cuối cùng là ứng dụng kết quả đó để xây dựng chiến lược Marketing phù hợp (制定营销策略).",
+                breakdown: [
+                    "A. Bước 1.",
+                    "B. Bước 2.",
+                    "C. Đúng: Ứng dụng kết quả dự báo để lập chiến lược Marketing.",
+                    "D. Bước 3."
+                ],
+                vocab: "预测步骤 (yùcè bùzhòu): các bước dự báo"
+            },
+            {
+                id: 102, chapter: 4,
+                q: "影响市场需求的因素不包括？",
+                vi: "Các yếu tố ảnh hưởng đến nhu cầu thị trường KHÔNG bao gồm mục nào?",
+                options: [
+                    "A. 经济环境",
+                    "B. 内部管理结构",
+                    "C. 人口因素",
+                    "D. 技术进步"
+                ],
+                ans: 1,
+                core: "Nhu cầu thị trường chịu tác động bởi môi trường vĩ mô (Kinh tế, Dân số, Công nghệ, Chính sách...). Cơ cấu quản lý nội bộ của một công ty không quyết định nhu cầu của cả thị trường.",
+                breakdown: [
+                    "A. Ảnh hưởng trực tiếp đến sức mua.",
+                    "B. Đúng (Không ảnh hưởng đến nhu cầu thị trường chung).",
+                    "C. Ảnh hưởng quy mô thị trường.",
+                    "D. Tạo ra nhu cầu mới."
+                ],
+                vocab: "内部管理结构: cơ cấu quản lý nội bộ"
+            },
+            {
+                id: 103, chapter: 4,
+                q: "下列哪种方法用于对市场需求的历史数据进行分析？",
+                vi: "Phương pháp nào sau đây được dùng để phân tích dữ liệu lịch sử của nhu cầu thị trường?",
+                options: [
+                    "A. 类比法",
+                    "B. 统计分析法",
+                    "C. 专家意见法",
+                    "D. 市场调研法"
+                ],
+                ans: 1,
+                core: "Phương pháp phân tích thống kê (统计分析法 - như chuỗi thời gian, hồi quy) xử lý các chuỗi số liệu doanh số trong quá khứ để tìm ra quy luật biến động.",
+                breakdown: [
+                    "A. Sai: So sánh tương đồng với sản phẩm/thị trường khác.",
+                    "B. Đúng: Phân tích thống kê dữ liệu lịch sử.",
+                    "C. Sai: Dựa vào phán đoán chủ quan của chuyên gia.",
+                    "D. Sai: Khảo sát ý định mua hiện tại của khách."
+                ],
+                vocab: "历史数据 (lìshǐ shùjù): dữ liệu lịch sử | 统计分析法: phương pháp phân tích thống kê"
+            },
+            {
+                id: 104, chapter: 4,
+                q: "关于市场需求预测的影响因素，下列说法错误的是？",
+                vi: "Về các yếu tố ảnh hưởng đến dự báo nhu cầu thị trường, phát biểu nào sau đây SAI?",
+                options: [
+                    "A. 宏观经济形势影响消费者购买力",
+                    "B. 技术进步可以创造新的市场需求",
+                    "C. 政府政策会影响市场需求",
+                    "D. 人口数量不影响市场需求"
+                ],
+                ans: 3,
+                core: "Quy mô dân số (人口数量) là yếu tố nền tảng quyết định tổng dung lượng của thị trường (Thị trường = Dân số + Sức mua + Ý muốn mua).",
+                breakdown: [
+                    "A. Phát biểu đúng.",
+                    "B. Phát biểu đúng.",
+                    "C. Phát biểu đúng.",
+                    "D. Đúng (Phát biểu sai): Số lượng dân số ảnh hưởng trực tiếp và mạnh mẽ đến nhu cầu thị trường."
+                ],
+                vocab: "购买力 (gòumǎilì): sức mua | 人口数量: quy mô dân số"
+            },
+            {
+                id: 105, chapter: 4,
+                q: "在市场营销调研过程中，哪个阶段涉及准备调研工具？",
+                vi: "Trong quy trình nghiên cứu Marketing, giai đoạn nào liên quan đến việc chuẩn bị công cụ khảo sát (bảng hỏi, thiết bị)?",
+                options: [
+                    "A. 确定调研问题与目标",
+                    "B. 制定调研计划",
+                    "C. 收集信息",
+                    "D. 分析信息"
+                ],
+                ans: 1,
+                core: "Việc thiết kế và chuẩn bị công cụ thu thập dữ liệu (bảng hỏi, máy ghi âm, phần mềm) nằm trong giai đoạn Lập kế hoạch nghiên cứu (制定调研计划).",
+                breakdown: [
+                    "A. Giai đoạn 1.",
+                    "B. Đúng: Giai đoạn 2 - Lập kế hoạch nghiên cứu.",
+                    "C. Giai đoạn 3 (Dùng công cụ đã chuẩn bị để đi thu thập).",
+                    "D. Giai đoạn 4."
+                ],
+                vocab: "调研工具 (diàoyán gōngjù): công cụ nghiên cứu/khảo sát"
+            },
+            {
+                id: 106, chapter: 4,
+                q: "采用德尔菲法进行市场需求预测时，主要依赖于？",
+                vi: "Khi áp dụng phương pháp Delphi (德尔菲法) để dự báo nhu cầu thị trường, phương pháp này chủ yếu dựa vào điều gì?",
+                options: [
+                    "A. 问卷调查",
+                    "B. 访谈",
+                    "C. 专家意见",
+                    "D. 观察"
+                ],
+                ans: 2,
+                core: "Phương pháp Delphi (德尔菲法) là kỹ thuật lấy ý kiến chuyên gia ẩn danh qua nhiều vòng phản hồi để đạt được sự đồng thuận dự báo.",
+                breakdown: [
+                    "A. Sai: Khảo sát người tiêu dùng phổ thông.",
+                    "B. Sai.",
+                    "C. Đúng: Dựa vào ý kiến tập thể của các chuyên gia (专家意见).",
+                    "D. Sai."
+                ],
+                vocab: "德尔菲法 (Dé'ěrfēi fǎ): phương pháp Delphi"
+            },
+            {
+                id: 107, chapter: 4,
+                q: "下列哪项不属于市场需求预测的定量方法？",
+                vi: "Mục nào sau đây KHÔNG thuộc phương pháp định lượng trong dự báo nhu cầu thị trường?",
+                options: [
+                    "A. 专家意见法",
+                    "B. 时间序列分析法",
+                    "C. 回归分析法",
+                    "D. 计量经济模型法"
+                ],
+                ans: 0,
+                core: "Phương pháp ý kiến chuyên gia (专家意见法) là phương pháp ĐỊNH TÍNH (定性方法), còn 3 phương pháp còn lại đều dùng mô hình toán học thống kê (định lượng).",
+                breakdown: [
+                    "A. Đúng (Là phương pháp định tính).",
+                    "B. Là phương pháp định lượng.",
+                    "C. Là phương pháp định lượng.",
+                    "D. Là phương pháp định lượng."
+                ],
+                vocab: "定量方法 (dìngliàng fāngfǎ): phương pháp định lượng | 回归分析法: phân tích hồi quy"
+            },
+            {
+                id: 108, chapter: 5,
+                q: "使用感知地图 (Perception Map) 这一工具时，主要目的是什么？",
+                vi: "Khi sử dụng công cụ Bản đồ nhận thức / định vị (Perception Map), mục đích chính là gì?",
+                options: [
+                    "A. 确定产品的市场份额",
+                    "B. 分析竞争对手的产品特点",
+                    "C. 制定广告宣传策略",
+                    "D. 显示产品在消费者心目中的位置"
+                ],
+                ans: 3,
+                core: "Bản đồ định vị (感知地图) trực quan hóa vị trí của thương hiệu doanh nghiệp và đối thủ trong tâm trí người tiêu dùng dựa trên 2 thuộc tính quan trọng (ví dụ: Giá cả và Chất lượng).",
+                breakdown: [
+                    "A. Sai: Bản đồ nhận thức không đo thị phần.",
+                    "B. Sai: Chỉ là một phần phụ trợ, mục đích chính là vị trí trong tâm trí khách hàng.",
+                    "C. Sai.",
+                    "D. Đúng: Hiển thị vị trí sản phẩm trong tâm trí người tiêu dùng."
+                ],
+                vocab: "感知地图 (gǎnzhī dìtú): bản đồ nhận thức/định vị | 心目中的位置: vị trí trong tâm trí"
+            },
+            {
+                id: 109, chapter: 6,
+                q: "客户满意度调查的主要目的是？",
+                vi: "Mục đích chính của khảo sát mức độ hài lòng của khách hàng là gì?",
+                options: [
+                    "A. 了解客户对产品和服务的满意度",
+                    "B. 改进产品和服务",
+                    "C. 提高客户满意度",
+                    "D. 所有上述选项"
+                ],
+                ans: 3,
+                core: "Khảo sát sự hài lòng nhằm đo lường mức độ hài lòng hiện tại, phát hiện điểm yếu để cải tiến sản phẩm/dịch vụ và nâng cao trải nghiệm khách hàng.",
+                breakdown: [
+                    "A. Đúng nhưng chưa đủ.",
+                    "B. Đúng nhưng chưa đủ.",
+                    "C. Đúng nhưng chưa đủ.",
+                    "D. Đúng: Bao gồm tất cả các mục tiêu trên."
+                ],
+                vocab: "客户满意度调查: khảo sát sự hài lòng của khách hàng | 改进 (gǎijìn): cải tiến"
+            },
+            {
+                id: 110, chapter: 8,
+                q: "促销活动的常见形式不包括？",
+                vi: "Các hình thức phổ biến của hoạt động khuyến mãi (Sales Promotion) KHÔNG bao gồm mục nào? (Lưu ý theo đáp án chuẩn của đề)",
+                options: [
+                    "A. 打折",
+                    "B. 降价销售",
+                    "C. 满减",
+                    "D. 赠品"
+                ],
+                ans: 1,
+                core: "Trong bộ đề gốc, 降价销售 (giảm giá bán niêm yết thường xuyên) được xếp vào điều chỉnh chiến lược giá (定价策略), còn 打折 (chiết khấu theo đợt), 满减 (giảm khi đạt mức mua), 赠品 (quà tặng) là các hình thức khuyến mãi.",
+                breakdown: [
+                    "A. Hình thức khuyến mãi phổ biến (Chiết khấu).",
+                    "B. Đúng (Theo phân loại của đề: Giảm giá bán cơ bản thuộc chiến lược giá).",
+                    "C. Hình thức khuyến mãi phổ biến (Mua đủ mức được giảm tiền).",
+                    "D. Hình thức khuyến mãi phổ biến (Tặng quà)."
+                ],
+                vocab: "打折 (dǎzhé): chiết khấu/giảm giá | 满减 (mǎnjiǎn): mua đạt mức thì giảm tiền"
+            },
+            {
+                id: 111, chapter: 8,
+                q: "公关活动的主要目的不包括？",
+                vi: "Mục đích chính của hoạt động Quan hệ công chúng (PR) KHÔNG bao gồm mục nào?",
+                options: [
+                    "A. 提高企业和产品的形象",
+                    "B. 获取更多的宣传机会",
+                    "C. 直接提高销售额",
+                    "D. 建立良好的关系"
+                ],
+                ans: 2,
+                core: "PR tập trung xây dựng uy tín, hình ảnh và mối quan hệ tốt đẹp với công chúng/báo chí, chứ không nhằm mục đích trực tiếp thúc đẩy doanh số ngay lập tức.",
+                breakdown: [
+                    "A. Mục đích của PR.",
+                    "B. Mục đích của PR.",
+                    "C. Đúng (Không phải mục đích trực tiếp của PR).",
+                    "D. Mục đích của PR."
+                ],
+                vocab: "宣传机会 (xuānchuán jīhuì): cơ hội tuyên truyền"
+            },
+            {
+                id: 112, chapter: 8,
+                q: "人员推销的主要内容不包括？",
+                vi: "Nội dung quản trị bán hàng cá nhân KHÔNG bao gồm mục nào?",
+                options: [
+                    "A. 降低销售成本",
+                    "B. 培训专业销售人员",
+                    "C. 提高销售技巧和服务水平",
+                    "D. 制定激励政策"
+                ],
+                ans: 0,
+                core: "Quản trị lực lượng bán hàng tập trung vào tuyển dụng, đào tạo nhân viên bán hàng chuyên nghiệp, nâng cao kỹ năng và xây dựng chính sách hoa hồng/khích lệ (激励政策).",
+                breakdown: [
+                    "A. Đúng (Không phải nội dung chính của bán hàng cá nhân).",
+                    "B. Nội dung chính.",
+                    "C. Nội dung chính.",
+                    "D. Nội dung chính (Chính sách thưởng/khích lệ)."
+                ],
+                vocab: "销售技巧 (xiāoshòu jìqiǎo): kỹ năng bán hàng | 激励政策: chính sách khích lệ/thưởng"
+            },
+            {
+                id: 113, chapter: 6,
+                q: "品牌建设过程中，下列哪项不是必须的？",
+                vi: "Trong quá trình xây dựng thương hiệu, mục nào sau đây KHÔNG bắt buộc?",
+                options: [
+                    "A. 品牌名称",
+                    "B. 标志",
+                    "C. 口号",
+                    "D. 销售渠道"
+                ],
+                ans: 3,
+                core: "Tên thương hiệu, Logo và Slogan là các yếu tố nhận diện thương hiệu. Kênh bán hàng (销售渠道) thuộc chiến lược phân phối Place.",
+                breakdown: [
+                    "A. Cần thiết cho thương hiệu.",
+                    "B. Cần thiết cho thương hiệu.",
+                    "C. Cần thiết cho thương hiệu.",
+                    "D. Đúng (Thuộc chiến lược phân phối, không thuộc cấu thành nhận diện thương hiệu)."
+                ],
+                vocab: "标志 (biāozhì): biểu tượng, logo"
+            },
+            {
+                id: 114, chapter: 6,
+                q: "产品创新应关注的因素不包括？",
+                vi: "Các yếu tố cần chú ý khi đổi mới sản phẩm KHÔNG bao gồm mục nào?",
+                options: [
+                    "A. 新的功能",
+                    "B. 新的价格策略",
+                    "C. 新的款式",
+                    "D. 新的包装"
+                ],
+                ans: 1,
+                core: "Đổi mới sản phẩm thuộc chữ P đầu tiên (Product: tính năng, kiểu dáng, bao bì). Chiến lược giá mới thuộc chữ P thứ hai (Price).",
+                breakdown: [
+                    "A. Thuộc đổi mới sản phẩm.",
+                    "B. Đúng (Thuộc chiến lược giá, không thuộc đổi mới bản thân sản phẩm).",
+                    "C. Thuộc đổi mới sản phẩm.",
+                    "D. Thuộc đổi mới sản phẩm."
+                ],
+                vocab: "新的功能: tính năng mới | 新的包装: bao bì mới"
+            },
+            {
+                id: 115, chapter: 8,
+                q: "渠道策略的选择不应忽视哪个方面？",
+                vi: "Khi lựa chọn chiến lược kênh phân phối, không nên bỏ qua khía cạnh nào?",
+                options: [
+                    "A. 生产规模",
+                    "B. 覆盖范围",
+                    "C. 成本",
+                    "D. 效率和服务质量"
+                ],
+                ans: 3,
+                core: "Theo đáp án chuẩn của bộ đề, trong thiết kế và lựa chọn kênh phân phối, hiệu suất vận hành và chất lượng dịch vụ khách hàng (效率和服务质量) là yếu tố cốt lõi không thể xem nhẹ.",
+                breakdown: [
+                    "A. Yếu tố sản xuất.",
+                    "B. Yếu tố độ phủ thị trường.",
+                    "C. Yếu tố chi phí kênh.",
+                    "D. Đúng: Hiệu quả kênh và chất lượng phục vụ khách hàng."
+                ],
+                vocab: "覆盖范围 (fùgài fànwéi): phạm vi bao phủ | 服务质量: chất lượng dịch vụ"
+            },
+            {
+                id: 116, chapter: 8,
+                q: "市场营销的哪个基本功能涉及到资金融通？",
+                vi: "Chức năng cơ bản nào của Marketing liên quan đến việc lưu thông / tài trợ vốn (资金融通)?",
+                options: [
+                    "A. 交换功能",
+                    "B. 物流功能",
+                    "C. 便利功能",
+                    "D. 示向功能"
+                ],
+                ans: 2,
+                core: "Như đã giải thích ở câu 46, Chức năng hỗ trợ/tạo thuận lợi (便利功能) bao gồm: Tài trợ vốn (资金融通), Chịu rủi ro, Truyền thông thông tin và Phân cấp chuẩn hóa.",
+                breakdown: [
+                    "A. Sai: Mua và bán.",
+                    "B. Sai: Vận chuyển và lưu kho.",
+                    "C. Đúng: 便利功能 (Facilitating functions).",
+                    "D. Sai."
+                ],
+                vocab: "资金融通 (zījīn róngtōng): tài trợ vốn, tín dụng thương mại"
+            },
+            {
+                id: 117, chapter: 8,
+                q: "在制定促销策略时，以下哪一项不是必须考虑的因素？",
+                vi: "Khi xây dựng chiến lược xúc tiến, mục nào sau đây KHÔNG phải là yếu tố bắt buộc phải cân nhắc?",
+                options: [
+                    "A. 目标市场特征",
+                    "B. 产品生命周期阶段",
+                    "C. 季节性变化",
+                    "D. 生产地点"
+                ],
+                ans: 3,
+                core: "Chiến lược xúc tiến phụ thuộc vào đặc điểm khách hàng mục tiêu, giai đoạn vòng đời sản phẩm (giới thiệu, tăng trưởng, bão hòa...) và yếu tố mùa vụ, chứ không phụ thuộc nhà máy đặt ở đâu.",
+                breakdown: [
+                    "A. Bắt buộc cân nhắc.",
+                    "B. Bắt buộc cân nhắc.",
+                    "C. Bắt buộc cân nhắc.",
+                    "D. Đúng (Địa điểm sản xuất không quyết định chiến lược xúc tiến)."
+                ],
+                vocab: "产品生命周期 (chǎnpǐn shēngmìng zhōuqī): vòng đời sản phẩm | 生产地点: địa điểm sản xuất"
+            },
+            {
+                id: 118, chapter: 7,
+                q: "以下哪种情况不适合使用渗透定价策略？",
+                vi: "Trường hợp nào sau đây KHÔNG phù hợp để sử dụng chiến lược định giá thâm nhập (giá thấp)?",
+                options: [
+                    "A. 新兴市场或新产品推出",
+                    "B. 希望快速扩大市场份额",
+                    "C. 高端奢侈品市场",
+                    "D. 市场需求弹性大"
+                ],
+                ans: 2,
+                core: "Thị trường hàng xa xỉ cao cấp (高端奢侈品市场) bán giá trị biểu tượng và sự khan hiếm, nếu định giá thấp thâm nhập sẽ làm mất đi đẳng cấp thương hiệu.",
+                breakdown: [
+                    "A. Phù hợp để thu hút khách hàng mới.",
+                    "B. Phù hợp để chiếm thị phần nhanh.",
+                    "C. Đúng (Không phù hợp với hàng xa xỉ cao cấp).",
+                    "D. Rất phù hợp vì giá thấp kích cầu mạnh khi độ co giãn cao."
+                ],
+                vocab: "高端奢侈品市场 (gāoduān shēchǐpǐn shìchǎng): thị trường hàng xa xỉ cao cấp"
+            },
+            {
+                id: 119, chapter: 8,
+                q: "在促销组合中，以下哪一种方式最能帮助建立长期的品牌形象？",
+                vi: "Trong tổ hợp xúc tiến, phương thức nào dưới đây giúp xây dựng hình ảnh thương hiệu dài hạn tốt nhất?",
+                options: [
+                    "A. 打折促销",
+                    "B. 广告宣传",
+                    "C. 销售促进",
+                    "D. 公关活动"
+                ],
+                ans: 1,
+                core: "Quảng cáo (广告宣传) với khả năng lặp đi lặp lại thông điệp nhất quán trên diện rộng là công cụ chủ lực để xây dựng nhận diện và hình ảnh thương hiệu dài hạn (xem thêm câu 126).",
+                breakdown: [
+                    "A. Sai: Giảm giá chỉ kích thích ngắn hạn.",
+                    "B. Đúng: Quảng cáo xây dựng hình ảnh thương hiệu dài hạn.",
+                    "C. Sai: Khuyến mãi chỉ mang tính ngắn hạn.",
+                    "D. Sai: PR hỗ trợ uy tín nhưng quảng cáo chủ động định hình thương hiệu mạnh hơn."
+                ],
+                vocab: "长期品牌形象: hình ảnh thương hiệu dài hạn"
+            },
+            {
+                id: 120, chapter: 8,
+                q: "以下哪一项不是折扣券作为促销手段的优点？",
+                vi: "Mục nào sau đây KHÔNG phải là ưu điểm của việc dùng phiếu giảm giá (Coupon) làm công cụ khuyến mãi?",
+                options: [
+                    "A. 吸引新客户",
+                    "B. 提升高端品牌的形象",
+                    "C. 增加现有客户的购买频率",
+                    "D. 清理过季库存"
+                ],
+                ans: 1,
+                core: "Phiếu giảm giá giúp thu hút khách dùng thử, tăng tần suất mua và xả hàng tồn kho, nhưng lạm dụng phiếu giảm giá sẽ làm giảm giá trị cảm nhận của thương hiệu cao cấp.",
+                breakdown: [
+                    "A. Là ưu điểm của Coupon.",
+                    "B. Đúng (Không phải ưu điểm, thậm chí có hại cho thương hiệu cao cấp).",
+                    "C. Là ưu điểm của Coupon.",
+                    "D. Là ưu điểm của Coupon."
+                ],
+                vocab: "折扣券 (zhékòuquàn): phiếu giảm giá (Coupon) | 清理过季库存: xả hàng tồn kho hết mùa"
+            },
+            {
+                id: 121, chapter: 7,
+                q: "以下哪一项不是定价策略的主要类型？",
+                vi: "Mục nào sau đây KHÔNG phải là loại hình chính của chiến lược định giá?",
+                options: [
+                    "A. 成本加成定价法",
+                    "B. 需求导向定价法",
+                    "C. 竞争导向定价法",
+                    "D. 时间导向定价法"
+                ],
+                ans: 3,
+                core: "3 nhóm định giá chính là dựa vào Chi phí (成本), Nhu cầu (需求) và Cạnh tranh (竞争). Không có nhóm chính tên là 'Định giá định hướng thời gian'.",
+                breakdown: [
+                    "A. Nhóm định giá theo chi phí.",
+                    "B. Nhóm định giá theo nhu cầu.",
+                    "C. Nhóm định giá theo cạnh tranh.",
+                    "D. Đúng (Không tồn tại loại hình chính này)."
+                ],
+                vocab: "成本加成定价法: định giá cộng chi phí"
+            },
+            {
+                id: 122, chapter: 7,
+                q: "在需求导向定价法中，哪种方法根据消费者对产品的感知价值来定价？",
+                vi: "Trong định giá theo nhu cầu, phương pháp nào định giá dựa trên giá trị cảm nhận của người tiêu dùng đối với sản phẩm?",
+                options: [
+                    "A. 成本加成定价法",
+                    "B. 感知价值定价法",
+                    "C. 市场撇脂定价法",
+                    "D. 渗透定价法"
+                ],
+                ans: 1,
+                core: "Định giá theo giá trị cảm nhận (感知价值定价法) căn cứ vào mức giá trị mà khách hàng cảm nhận được để đặt giá.",
+                breakdown: [
+                    "A. Sai: Định giá theo chi phí.",
+                    "B. Đúng: Perceived-value pricing.",
+                    "C. Sai: Định giá hớt váng.",
+                    "D. Sai: Định giá thâm nhập."
+                ],
+                vocab: "感知价值 (gǎnzhī jiàzhí): giá trị cảm nhận"
+            },
+            {
+                id: 123, chapter: 7,
+                q: "下列哪种情况适合采用市场撇脂定价策略？",
+                vi: "Trường hợp nào sau đây phù hợp để áp dụng chiến lược định giá hớt váng thị trường (Market Skimming)?",
+                options: [
+                    "A. 当市场需求弹性大时",
+                    "B. 当产品具有高度差异化且无直接竞争时",
+                    "C. 当市场竞争激烈时",
+                    "D. 当目标是迅速占领市场份额时"
+                ],
+                ans: 1,
+                core: "Định giá hớt váng (đặt giá thật cao lúc mới ra mắt) chỉ thành công khi sản phẩm có tính độc đáo/khác biệt cao (ví dụ công nghệ độc quyền) và chưa có đối thủ cạnh tranh trực tiếp.",
+                breakdown: [
+                    "A. Sai: Nếu cầu co giãn mạnh, giá cao sẽ làm khách bỏ đi hết.",
+                    "B. Đúng: Sản phẩm khác biệt cao, chưa có đối thủ cạnh tranh trực tiếp.",
+                    "C. Sai: Cạnh tranh gay gắt khó bán được giá cao.",
+                    "D. Sai: Muốn chiếm thị phần nhanh phải dùng định giá thâm nhập."
+                ],
+                vocab: "高度差异化 (gāodù chāyìhuà): tính khác biệt hóa cao | 直接竞争: cạnh tranh trực tiếp"
+            },
+            {
+                id: 124, chapter: 7,
+                q: "关于渗透定价策略的描述，错误的是？",
+                vi: "Mô tả nào sau đây về chiến lược định giá thâm nhập là SAI?",
+                options: [
+                    "A. 目标是快速进入市场并获得大量顾客",
+                    "B. 适用于高利润低销量的产品",
+                    "C. 有助于阻止竞争对手进入市场",
+                    "D. 可以通过大规模销售降低单位成本"
+                ],
+                ans: 1,
+                core: "Định giá thâm nhập dựa trên nguyên lý 'lãi mỏng bán nhiều' (低利润高销量), chứ KHÔNG phải lợi nhuận cao sản lượng thấp (đó là đặc điểm của định giá hớt váng).",
+                breakdown: [
+                    "A. Mô tả đúng.",
+                    "B. Đúng (Mô tả sai): Thâm nhập áp dụng cho sản phẩm sản lượng lớn, biên lợi nhuận đơn vị thấp.",
+                    "C. Mô tả đúng.",
+                    "D. Mô tả đúng (Kinh tế nhờ quy mô)."
+                ],
+                vocab: "单位成本 (dānwèi chéngběn): chi phí đơn vị"
+            },
+            {
+                id: 125, chapter: 8,
+                q: "在促销组合中，以下哪一项不属于主要元素？",
+                vi: "Trong tổ hợp xúc tiến, mục nào sau đây KHÔNG thuộc các yếu tố chính?",
+                options: [
+                    "A. 广告",
+                    "B. 销售促进",
+                    "C. 公共关系",
+                    "D. 物流配送"
+                ],
+                ans: 3,
+                core: "Giao nhận vận tải (物流配送) thuộc chữ P thứ 3 là Kênh phân phối (Place), không thuộc tổ hợp xúc tiến (Promotion).",
+                breakdown: [
+                    "A. Thuộc tổ hợp xúc tiến.",
+                    "B. Thuộc tổ hợp xúc tiến.",
+                    "C. Thuộc tổ hợp xúc tiến.",
+                    "D. Đúng (Thuộc Logistics/Phân phối)."
+                ],
+                vocab: "物流配送 (wùliú pèisòng): giao nhận vận tải"
+            },
+            {
+                id: 126, chapter: 8,
+                q: "以下哪一种促销工具主要用于建立长期的品牌形象和知名度？",
+                vi: "Công cụ xúc tiến nào dưới đây chủ yếu dùng để xây dựng hình ảnh thương hiệu và độ nhận diện lâu dài?",
+                options: [
+                    "A. 折扣券",
+                    "B. 赠品",
+                    "C. 广告",
+                    "D. 限时优惠"
+                ],
+                ans: 2,
+                core: "Quảng cáo (广告) xây dựng nhận diện và hình ảnh thương hiệu bền vững; còn phiếu giảm giá, quà tặng và ưu đãi giới hạn thời gian đều là khuyến mãi ngắn hạn.",
+                breakdown: [
+                    "A. Sai: Kích cầu ngắn hạn.",
+                    "B. Sai: Kích cầu ngắn hạn.",
+                    "C. Đúng: Quảng cáo xây dựng thương hiệu dài hạn.",
+                    "D. Sai: Kích cầu ngắn hạn."
+                ],
+                vocab: "限时优惠 (xiànshí yōuhuì): ưu đãi giới hạn thời gian"
+            },
+            {
+                id: 127, chapter: 8,
+                q: "销售促进的主要目的是什么？",
+                vi: "Mục đích chính của Khuyến mãi / Xúc tiến bán (Sales Promotion) là gì?",
+                options: [
+                    "A. 提升短期销售额",
+                    "B. 建立品牌形象",
+                    "C. 改善客户服务",
+                    "D. 增强品牌忠诚度"
+                ],
+                ans: 0,
+                core: "Khuyến mãi (销售促进) sử dụng các ưu đãi ngắn hạn để kích thích người mua hành động ngay, qua đó thúc đẩy doanh số tăng nhanh trong ngắn hạn.",
+                breakdown: [
+                    "A. Đúng: Tăng doanh số ngắn hạn là mục tiêu trực tiếp nhất của khuyến mãi.",
+                    "B. Sai: Nhiệm vụ chính của Quảng cáo và PR.",
+                    "C. Sai: Nhiệm vụ của bộ phận CSKH.",
+                    "D. Sai: Khuyến mãi quá nhiều dễ tạo thói quen săn giảm giá hơn là lòng trung thành thực sự."
+                ],
+                vocab: "短期销售额 (duǎnqī xiāoshòu'é): doanh số ngắn hạn"
+            },
+            {
+                id: 128, chapter: 8,
+                q: "企业使用公关活动的主要目标是什么？",
+                vi: "Mục tiêu chính khi doanh nghiệp sử dụng hoạt động Quan hệ công chúng (PR) là gì?",
+                options: [
+                    "A. 直接增加销售额",
+                    "B. 提高品牌认知度",
+                    "C. 减少库存积压",
+                    "D. 优化供应链管理"
+                ],
+                ans: 1,
+                core: "Hoạt động PR (họp báo, tài trợ sự kiện, hoạt động cộng đồng) giúp lan tỏa thông tin tích cực, nâng cao độ nhận diện và thiện cảm thương hiệu.",
+                breakdown: [
+                    "A. Sai: Không tạo doanh số trực tiếp ngay.",
+                    "B. Đúng: Nâng cao nhận diện và uy tín thương hiệu.",
+                    "C. Sai: Đây là mục tiêu của khuyến mãi xả hàng.",
+                    "D. Sai: Thuộc quản trị chuỗi cung ứng."
+                ],
+                vocab: "库存积压 (kùcún jīyā): tồn kho ứ đọng | 供应链管理: quản trị chuỗi cung ứng"
+            },
+            {
+                id: 129, chapter: 8,
+                q: "人员推销的优势不包括？",
+                vi: "Ưu thế của Bán hàng cá nhân KHÔNG bao gồm mục nào?",
+                options: [
+                    "A. 可以直接与客户沟通",
+                    "B. 能够提供个性化服务",
+                    "C. 有利于建立长期客户关系",
+                    "D. 成本低廉"
+                ],
+                ans: 3,
+                core: "Bán hàng cá nhân có nhược điểm lớn nhất là CHI PHÍ RẤT CAO (lương, thưởng, đào tạo, đi lại của đội ngũ sales), không hề rẻ.",
+                breakdown: [
+                    "A. Là ưu thế của bán hàng cá nhân.",
+                    "B. Là ưu thế của bán hàng cá nhân.",
+                    "C. Là ưu thế của bán hàng cá nhân.",
+                    "D. Đúng (Không phải ưu thế): Chi phí bán hàng cá nhân rất đắt đỏ."
+                ],
+                vocab: "个性化服务 (gèxìnghuà fúwù): dịch vụ cá nhân hóa | 成本低廉: chi phí thấp"
+            },
+            {
+                id: 130, chapter: 8,
+                q: "关于广告媒体的选择，以下说法错误的是？",
+                vi: "Về việc lựa chọn phương tiện truyền thông quảng cáo, phát biểu nào sau đây SAI?",
+                options: [
+                    "A. 应考虑目标市场的媒体使用习惯",
+                    "B. 应考虑预算限制",
+                    "C. 应优先选择最昂贵的媒体以确保效果",
+                    "D. 应评估不同媒体的效果"
+                ],
+                ans: 2,
+                core: "Chọn kênh quảng cáo phải dựa trên sự phù hợp với thói quen của khách hàng mục tiêu và hiệu quả chi phí (ROI), chứ không phải cứ chọn kênh đắt tiền nhất.",
+                breakdown: [
+                    "A. Phát biểu đúng.",
+                    "B. Phát biểu đúng.",
+                    "C. Đúng (Phát biểu sai): Kênh đắt nhất chưa chắc phù hợp với tệp khách hàng mục tiêu.",
+                    "D. Phát biểu đúng."
+                ],
+                vocab: "媒体使用习惯: thói quen sử dụng truyền thông | 预算限制: giới hạn ngân sách"
+            },
+            {
+                id: 131, chapter: 7,
+                q: "渗透定价策略最适合哪种情况？",
+                vi: "Chiến lược định giá thâm nhập phù hợp nhất với trường hợp nào?",
+                options: [
+                    "A. 高端奢侈品市场",
+                    "B. 新兴技术市场",
+                    "C. 快速扩大市场份额",
+                    "D. 小众市场"
+                ],
+                ans: 2,
+                core: "Mục tiêu số 1 của định giá thâm nhập là dùng giá thấp để nhanh chóng mở rộng thị phần (快速扩大市场份额).",
+                breakdown: [
+                    "A. Sai: Hàng xa xỉ dùng định giá uy tín/giá cao.",
+                    "B. Sai: Công nghệ mới độc quyền thường dùng định giá hớt váng.",
+                    "C. Đúng: Mở rộng thị phần nhanh chóng.",
+                    "D. Sai: Thị trường ngách quy mô nhỏ khó đạt lợi thế chi phí nhờ quy mô lớn."
+                ],
+                vocab: "小众市场 (xiǎozhòng shìchǎng): thị trường ngách"
+            },
+            {
+                id: 132, chapter: 8,
+                q: "以下哪一项不是公共关系的目标？",
+                vi: "Mục nào sau đây KHÔNG phải là mục tiêu của Quan hệ công chúng (PR)?",
+                options: [
+                    "A. 提升品牌声誉",
+                    "B. 提供即时销售提升",
+                    "C. 维护良好公众形象",
+                    "D. 处理危机事件"
+                ],
+                ans: 1,
+                core: "Tương tự câu 78, PR không nhằm mục đích thúc đẩy doanh số tức thì (提供即时销售提升).",
+                breakdown: [
+                    "A. Mục tiêu của PR.",
+                    "B. Đúng (Không phải mục tiêu trực tiếp của PR).",
+                    "C. Mục tiêu của PR.",
+                    "D. Mục tiêu của PR."
+                ],
+                vocab: "品牌声誉 (pǐnpái shēngyù): danh tiếng thương hiệu"
+            },
+            {
+                id: 133, chapter: 7,
+                q: "企业在决定是否采用高价策略时，应考虑哪些因素？",
+                vi: "Khi quyết định có áp dụng chiến lược giá cao hay không, doanh nghiệp cần cân nhắc những yếu tố nào?",
+                options: [
+                    "A. 产品独特性和创新性",
+                    "B. 竞争对手的价格",
+                    "C. 目标客户的支付能力",
+                    "D. 所有上述选项"
+                ],
+                ans: 3,
+                core: "Cả 3 yếu tố: Sự độc đáo của sản phẩm, Giá đối thủ cạnh tranh và Khả năng chi trả của khách hàng mục tiêu đều bắt buộc phải xem xét.",
+                breakdown: [
+                    "A. Đúng nhưng chưa đủ.",
+                    "B. Đúng nhưng chưa đủ.",
+                    "C. Đúng nhưng chưa đủ.",
+                    "D. Đúng: Tất cả các yếu tố trên."
+                ],
+                vocab: "独特性和创新性: tính độc đáo và tính đổi mới"
+            },
+            {
+                id: 134, chapter: 8,
+                q: "以下哪种情况不适合采用折扣券作为促销手段？",
+                vi: "Trường hợp nào sau đây KHÔNG phù hợp để sử dụng phiếu giảm giá (Coupon) làm công cụ khuyến mãi?",
+                options: [
+                    "A. 吸引新客户",
+                    "B. 增加现有客户的购买频率",
+                    "C. 清理过季库存",
+                    "D. 提升高端品牌的形象"
+                ],
+                ans: 3,
+                core: "Tương tự câu 120, phiếu giảm giá không phù hợp để nâng tầm hình ảnh thương hiệu cao cấp.",
+                breakdown: [
+                    "A. Phù hợp.",
+                    "B. Phù hợp.",
+                    "C. Phù hợp.",
+                    "D. Đúng (Không phù hợp)."
+                ],
+                vocab: "促销手段 (cùxiāo shǒuduàn): công cụ/biện pháp xúc tiến"
+            },
+            {
+                id: 135, chapter: 8,
+                q: "在设计广告活动时，以下哪一项不是关键步骤？",
+                vi: "Khi thiết kế một chiến dịch quảng cáo, mục nào sau đây KHÔNG phải là bước then chốt?",
+                options: [
+                    "A. 明确广告目标",
+                    "B. 选择合适的媒体渠道",
+                    "C. 制定详细财务报表",
+                    "D. 设计吸引人的广告内容"
+                ],
+                ans: 2,
+                core: "Quyết định quảng cáo 5M gồm: Mục tiêu (Mission), Ngân sách (Money), Thông điệp (Message), Phương tiện (Media) và Đo lường (Measurement). Lập báo cáo tài chính chi tiết là việc của kế toán.",
+                breakdown: [
+                    "A. Bước then chốt.",
+                    "B. Bước then chốt.",
+                    "C. Đúng (Không thuộc quy trình thiết kế quảng cáo).",
+                    "D. Bước then chốt."
+                ],
+                vocab: "财务报表 (cáiwù bàobiǎo): báo cáo tài chính"
+            },
+            {
+                id: 136, chapter: 8,
+                q: "以下哪项不是销售促进的有效形式？",
+                vi: "Mục nào sau đây KHÔNG phải là hình thức hiệu quả của Khuyến mãi (Sales Promotion)?",
+                options: [
+                    "A. 赠品",
+                    "B. 折扣券",
+                    "C. 社交媒体互动",
+                    "D. 定价策略调整"
+                ],
+                ans: 3,
+                core: "Điều chỉnh chiến lược định giá (定价策略调整) thuộc chữ P - Price, không phải công cụ khuyến mãi ngắn hạn.",
+                breakdown: [
+                    "A. Công cụ khuyến mãi hiệu quả.",
+                    "B. Công cụ khuyến mãi hiệu quả.",
+                    "C. Hoạt động tương tác truyền thông xúc tiến.",
+                    "D. Đúng (Thuộc chiến lược giá)."
+                ],
+                vocab: "定价策略调整: điều chỉnh chiến lược giá"
+            },
+            {
+                id: 137, chapter: 8,
+                q: "以下哪一项不属于人员推销的优点？",
+                vi: "Mục nào sau đây KHÔNG thuộc ưu điểm của Bán hàng cá nhân?",
+                options: [
+                    "A. 便于深入了解客户需求",
+                    "B. 能够立即促成交易",
+                    "C. 适用于大规模市场推广",
+                    "D. 可以提供定制化解决方案"
+                ],
+                ans: 2,
+                core: "Bán hàng cá nhân chỉ tiếp cận được từng khách hàng hoặc nhóm nhỏ trong một thời điểm, KHÔNG phù hợp để quảng bá đại trà quy mô lớn.",
+                breakdown: [
+                    "A. Là ưu điểm.",
+                    "B. Là ưu điểm.",
+                    "C. Đúng (Không phải ưu điểm - đây là thế mạnh của quảng cáo).",
+                    "D. Là ưu điểm."
+                ],
+                vocab: "定制化解决方案 (dìngzhìhuà jiějué fāng'àn): giải pháp thiết kế riêng theo yêu cầu"
+            },
+            {
+                id: 138, chapter: 7,
+                q: "在制定价格策略时，以下哪一项不是需要考虑的因素？",
+                vi: "Khi xây dựng chiến lược giá, mục nào sau đây KHÔNG phải là yếu tố cần cân nhắc?",
+                options: [
+                    "A. 成本结构",
+                    "B. 竞争对手定价",
+                    "C. 法律法规限制",
+                    "D. 企业内部组织架构"
+                ],
+                ans: 3,
+                core: "Định giá chịu giới hạn sàn bởi Chi phí (成本结构), giới hạn trần bởi Cảm nhận khách hàng, và chịu tác động từ Giá đối thủ cùng Quy định pháp luật (chống bán phá giá, niêm yết giá). Cơ cấu tổ chức nội bộ không ảnh hưởng.",
+                breakdown: [
+                    "A. Yếu tố bắt buộc xem xét.",
+                    "B. Yếu tố bắt buộc xem xét.",
+                    "C. Yếu tố bắt buộc xem xét.",
+                    "D. Đúng (Không liên quan đến việc định giá)."
+                ],
+                vocab: "成本结构 (chéngběn jiégòu): cơ cấu chi phí | 法律法规限制: giới hạn của pháp luật"
+            }
+        ];
+
+        // =========================================================================
+        // 2. STUDY NOTES & FRAMEWORKS DATA (FROM PDF ANNOTATIONS)
+        // =========================================================================
+        const STUDY_NOTES = [
+            {
+                title: "1. Mô hình 4P vs 4C (营销组合)",
+                badge: "Nền tảng cốt lõi",
+                content: `
+                    <p class="mb-2"><strong>Mô hình 4P (Góc nhìn doanh nghiệp):</strong></p>
+                    <ul class="list-disc list-inside space-y-1 text-slate-600 mb-3">
+                        <li><strong>Product (产品):</strong> Sản phẩm, chất lượng, kiểu dáng, bao bì, thương hiệu.</li>
+                        <li><strong>Price (价格):</strong> Giá cả, chiết khấu, điều kiện thanh toán.</li>
+                        <li><strong>Place (渠道):</strong> Kênh phân phối, độ phủ, logistics.</li>
+                        <li><strong>Promotion (促销):</strong> Quảng cáo, Khuyến mãi, PR, Bán hàng cá nhân.</li>
+                    </ul>
+                    <p class="mb-2"><strong>Mô hình 4C (Góc nhìn khách hàng):</strong></p>
+                    <ul class="list-disc list-inside space-y-1 text-slate-600">
+                        <li><strong>Consumer (消费者):</strong> Nhu cầu và mong muốn của người tiêu dùng.</li>
+                        <li><strong>Cost (成本):</strong> Tổng chi phí khách hàng bỏ ra để sở hữu.</li>
+                        <li><strong>Convenience (便利):</strong> Sự thuận tiện khi tìm mua.</li>
+                        <li><strong>Communication (沟通):</strong> Giao tiếp tương tác hai chiều (双向互动).</li>
+                    </ul>
+                `
+            },
+            {
+                title: "2. Nguyên tắc thiết lập mục tiêu SMART",
+                badge: "Hoạch định chiến lược",
+                content: `
+                    <ul class="space-y-2 text-slate-600">
+                        <li><strong>S - Specific (具体的/明确的):</strong> Mục tiêu phải rõ ràng, cụ thể, không mơ hồ.</li>
+                        <li><strong>M - Measurable (可衡量的):</strong> Có thể lượng hóa bằng con số hoặc chỉ số cụ thể.</li>
+                        <li><strong>A - Achievable (可实现的):</strong> Khả thi trong điều kiện nguồn lực hiện có.</li>
+                        <li><strong>R - Relevant (相关的/现实的):</strong> Phù hợp với chiến lược tổng thể và thực tế.</li>
+                        <li><strong>T - Time-bound (有时限的):</strong> Có thời hạn hoàn thành rõ ràng.</li>
+                    </ul>
+                `
+            },
+            {
+                title: "3. Phân tích môi trường PEST & Porter's 5 Forces",
+                badge: "Môi trường Marketing",
+                content: `
+                    <p class="mb-2"><strong>PEST (Môi trường vĩ mô - 宏观环境):</strong></p>
+                    <ul class="list-disc list-inside space-y-1 text-slate-600 mb-3">
+                        <li><strong>P - Political (政治):</strong> Thể chế chính trị, chính sách, pháp luật.</li>
+                        <li><strong>E - Economic (经济):</strong> GDP, lãi suất, lạm phát, sức mua.</li>
+                        <li><strong>S - Social (社会):</strong> Văn hóa, giá trị sống, nhân khẩu học.</li>
+                        <li><strong>T - Technological (技术):</strong> Công nghệ mới, quy trình mới.</li>
+                    </ul>
+                    <p class="mb-2"><strong>5 Áp lực cạnh tranh của Porter (波特五力模型):</strong></p>
+                    <p class="text-slate-600">1. Đối thủ hiện tại (现有竞争者) • 2. Đối thủ tiềm ẩn (潜在进入者) • 3. Sản phẩm thay thế (替代品) • 4. Quyền mặc cả nhà cung cấp (供应商议价能力) • 5. Quyền mặc cả người mua (购买者议价能力).</p>
+                `
+            },
+            {
+                title: "4. Hành vi người tiêu dùng & Thị trường tổ chức",
+                badge: "Hành vi khách hàng",
+                content: `
+                    <ul class="space-y-2 text-slate-600">
+                        <li><strong>4 nhóm yếu tố ảnh hưởng B2C:</strong> Văn hóa (文化, 亚文化, 社会阶层) • Xã hội (参照群体, 家庭, 角色与地位) • Cá nhân (年龄, 职业, 经济状况) • Tâm lý (动机, 知觉, 学习, 信念与态度).</li>
+                        <li><strong>Quy trình mua 5 bước:</strong> 确认问题 (Nhận biết nhu cầu) → 信息收集 (Tìm thông tin) → 方案评价 (Đánh giá phương án) → 购买决策 (Quyết định mua) → 购后行为 (Hành vi sau mua).</li>
+                        <li><strong>Đặc điểm B2B (产业市场):</strong> Ít người mua, quy mô đơn hàng lớn, địa lý tập trung, nhu cầu mang tính <strong>phái sinh (派生性)</strong> và <strong>ít co giãn theo giá (缺乏弹性)</strong>.</li>
+                    </ul>
+                `
+            },
+            {
+                title: "5. Chiến lược Định giá (定价策略)",
+                badge: "Chữ P thứ 2 - Price",
+                content: `
+                    <ul class="space-y-2 text-slate-600">
+                        <li><strong>3 phương pháp định giá cơ bản:</strong> 成本导向 (Theo chi phí), 需求导向 (Theo nhu cầu - gồm 感知价值定价法, 差别定价法), 竞争导向 (Theo cạnh tranh - gồm 随行就市定价法, 投标定价法).</li>
+                        <li><strong>Định giá hớt váng (市场撇脂定价法):</strong> Đặt giá rất cao lúc mới ra mắt để thu lợi nhuận nhanh (dùng khi sản phẩm khác biệt cao, chưa có đối thủ).</li>
+                        <li><strong>Định giá thâm nhập (渗透定价法):</strong> Đặt giá thấp lúc đầu để chiếm thị phần nhanh, tận dụng lợi thế quy mô và ngăn cản đối thủ gia nhập.</li>
+                    </ul>
+                `
+            },
+            {
+                title: "6. Tổ hợp Xúc tiến & Chức năng Marketing",
+                badge: "Chữ P thứ 4 - Promotion",
+                content: `
+                    <ul class="space-y-2 text-slate-600">
+                        <li><strong>4 công cụ xúc tiến (促销组合):</strong> 广告 (Quảng cáo - xây hình ảnh dài hạn) • 销售促进/营业推广 (Khuyến mãi - kích doanh số ngắn hạn) • 公共关系 (PR - uy tín & xử lý khủng hoảng) • 人员推销 (Bán hàng cá nhân - tương tác trực tiếp nhưng chi phí cao).</li>
+                        <li><strong>3 nhóm chức năng Marketing:</strong> Chức năng trao đổi (交换功能: 购买 & 销售) • Chức năng phân phối vật chất (物流功能: 运输 & 储存) • Chức năng hỗ trợ (便利功能: 资金融通, 风险承担, 信息沟通, 分级标准化).</li>
+                    </ul>
+                `
+            }
+        ];
+
+        // =========================================================================
+        // 3. STATE MANAGEMENT
+        // =========================================================================
+        let currentMode = 'practice';
+
+        // Practice State
+        let filteredQuestions = [...QUESTIONS_DB];
+        let pCurrentIndex = 0;
+        let pUserAnswers = {}; // { questionId: selectedOptionIndex }
+
+        // Exam State
+        let examQuestions = [];
+        let eCurrentIndex = 0;
+        let eUserAnswers = {}; // { indexInExam: selectedOptionIndex }
+        let eFlagged = {};     // { indexInExam: boolean }
+        let examTimerInterval = null;
+        let examSecondsLeft = 0;
+        let examTotalSeconds = 0;
+
+        // =========================================================================
+        // 4. NAVIGATION & INITIALIZATION
+        // =========================================================================
+        window.onload = function() {
+            renderNotes();
+            renderPracticeQuestion();
+            renderPracticeGrid();
+        };
+
+        function switchMode(mode) {
+            currentMode = mode;
+            const modes = ['practice', 'exam', 'notes'];
+            modes.forEach(m => {
+                const viewEl = document.getElementById(`view-${m}`);
+                const navEl = document.getElementById(`nav-${m}`);
+                if (m === mode) {
+                    viewEl.classList.remove('hidden');
+                    navEl.classList.add('bg-white', 'text-indigo-600', 'shadow-sm');
+                    navEl.classList.remove('text-slate-600');
+                } else {
+                    viewEl.classList.add('hidden');
+                    navEl.classList.remove('bg-white', 'text-indigo-600', 'shadow-sm');
+                    navEl.classList.add('text-slate-600');
+                }
+            });
+        }
+
+        // =========================================================================
+        // 5. PRACTICE MODE LOGIC
+        // =========================================================================
+        function filterPracticeQuestions() {
+            const chapterVal = document.getElementById('topic-filter').value;
+            if (chapterVal === 'all') {
+                filteredQuestions = [...QUESTIONS_DB];
+            } else {
+                const chNum = parseInt(chapterVal);
+                filteredQuestions = QUESTIONS_DB.filter(q => q.chapter === chNum);
+            }
+            pCurrentIndex = 0;
+            renderPracticeQuestion();
+            renderPracticeGrid();
+        }
+
+        function renderPracticeQuestion() {
+            const q = filteredQuestions[pCurrentIndex];
+            if (!q) return;
+
+            document.getElementById('p-q-badge').textContent = `Câu gốc #${q.id} (${pCurrentIndex + 1}/${filteredQuestions.length})`;
+            document.getElementById('p-q-chapter').textContent = `Chương ${q.chapter}`;
+            document.getElementById('p-q-text').textContent = `${q.id}. ${q.q}`;
+            document.getElementById('p-q-vi').textContent = q.vi;
+
+            const optionsContainer = document.getElementById('p-options-list');
+            optionsContainer.innerHTML = '';
+
+            const userChoice = pUserAnswers[q.id];
+            const hasAnswered = userChoice !== undefined;
+
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                let baseClass = "w-full text-left p-4 rounded-xl border text-sm sm:text-base font-medium transition-all flex items-center justify-between gap-3 zh-text ";
+
+                if (!hasAnswered) {
+                    baseClass += "border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 text-slate-800";
+                } else {
+                    if (idx === q.ans) {
+                        baseClass += "border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold ring-1 ring-emerald-500";
+                    } else if (idx === userChoice && userChoice !== q.ans) {
+                        baseClass += "border-rose-500 bg-rose-50 text-rose-900 ring-1 ring-rose-500";
+                    } else {
+                        baseClass += "border-slate-200 bg-slate-50/60 text-slate-400";
+                    }
+                }
+
+                btn.className = baseClass;
+                btn.onclick = () => selectPracticeOption(idx);
+
+                let iconHtml = '';
+                if (hasAnswered) {
+                    if (idx === q.ans) {
+                        iconHtml = `<span class="shrink-0 w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs font-bold">✓</span>`;
+                    } else if (idx === userChoice) {
+                        iconHtml = `<span class="shrink-0 w-6 h-6 rounded-full bg-rose-500 text-white flex items-center justify-center text-xs font-bold">✕</span>`;
+                    }
+                }
+
+                btn.innerHTML = `<span>${optText}</span>${iconHtml}`;
+                optionsContainer.appendChild(btn);
+            });
+
+            // Prev / Next button states
+            document.getElementById('btn-prev-q').disabled = pCurrentIndex === 0;
+            document.getElementById('btn-next-q').disabled = pCurrentIndex === filteredQuestions.length - 1;
+
+            // Render Explanation if answered
+            const expBox = document.getElementById('p-explanation-box');
+            if (hasAnswered) {
+                expBox.classList.remove('hidden');
+                document.getElementById('p-exp-core').innerHTML = `<strong>Kiến thức trọng tâm:</strong> ${q.core}`;
+
+                const breakdownEl = document.getElementById('p-exp-breakdown');
+                breakdownEl.innerHTML = q.breakdown.map((item, idx) => {
+                    const isCorrectOpt = idx === q.ans;
+                    const badgeColor = isCorrectOpt
+                        ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+                        : 'bg-slate-50 border-slate-200 text-slate-600';
+                    return `<div class="p-3 rounded-xl border text-xs sm:text-sm leading-relaxed ${badgeColor}">${item}</div>`;
+                }).join('');
+
+                document.getElementById('p-exp-vocab').innerHTML = `
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-amber-50 border border-amber-200/70 text-xs text-amber-900 zh-text">
+                        <span>📖 <strong>Từ vựng:</strong> ${q.vocab}</span>
+                    </div>
+                `;
+            } else {
+                expBox.classList.add('hidden');
+            }
+
+            renderPracticeGrid();
+        }
+
+        function selectPracticeOption(optIndex) {
+            const q = filteredQuestions[pCurrentIndex];
+            pUserAnswers[q.id] = optIndex;
+            updatePracticeStats();
+            renderPracticeQuestion();
+        }
+
+        function updatePracticeStats() {
+            let correct = 0;
+            let wrong = 0;
+            Object.keys(pUserAnswers).forEach(qId => {
+                const qObj = QUESTIONS_DB.find(item => item.id === parseInt(qId));
+                if (qObj) {
+                    if (pUserAnswers[qId] === qObj.ans) correct++;
+                    else wrong++;
+                }
+            });
+            document.getElementById('stat-correct').textContent = correct;
+            document.getElementById('stat-wrong').textContent = wrong;
+        }
+
+        function resetPracticeStats() {
+            pUserAnswers = {};
+            updatePracticeStats();
+            renderPracticeQuestion();
+        }
+
+        function prevPracticeQuestion() {
+            if (pCurrentIndex > 0) {
+                pCurrentIndex--;
+                renderPracticeQuestion();
+            }
+        }
+
+        function nextPracticeQuestion() {
+            if (pCurrentIndex < filteredQuestions.length - 1) {
+                pCurrentIndex++;
+                renderPracticeQuestion();
+            }
+        }
+
+        function renderPracticeGrid() {
+            const grid = document.getElementById('p-question-grid');
+            document.getElementById('p-grid-count').textContent = `${filteredQuestions.length} câu`;
+            grid.innerHTML = '';
+
+            filteredQuestions.forEach((q, idx) => {
+                const btn = document.createElement('button');
+                const ans = pUserAnswers[q.id];
+                let cls = "h-9 rounded-lg text-xs font-bold transition-all flex items-center justify-center ";
+
+                if (idx === pCurrentIndex) {
+                    cls += "bg-indigo-600 text-white ring-2 ring-indigo-300";
+                } else if (ans !== undefined) {
+                    if (ans === q.ans) cls += "bg-emerald-500 text-white";
+                    else cls += "bg-rose-500 text-white";
+                } else {
+                    cls += "bg-slate-100 text-slate-600 hover:bg-slate-200";
+                }
+
+                btn.className = cls;
+                btn.textContent = q.id;
+                btn.onclick = () => {
+                    pCurrentIndex = idx;
+                    renderPracticeQuestion();
+                };
+                grid.appendChild(btn);
+            });
+        }
+
+        // =========================================================================
+        // 6. VIRTUAL EXAM ROOM LOGIC
+        // =========================================================================
+        function startExam() {
+            const count = parseInt(document.getElementById('exam-count').value);
+            const mins = parseInt(document.getElementById('exam-duration').value);
+
+            // Shuffle and slice
+            const shuffled = [...QUESTIONS_DB].sort(() => Math.random() - 0.5);
+            examQuestions = shuffled.slice(0, count);
+            eCurrentIndex = 0;
+            eUserAnswers = {};
+            eFlagged = {};
+
+            examTotalSeconds = mins * 60;
+            examSecondsLeft = examTotalSeconds;
+
+            document.getElementById('exam-setup').classList.add('hidden');
+            document.getElementById('exam-result').classList.add('hidden');
+            document.getElementById('exam-active').classList.remove('hidden');
+
+            document.getElementById('exam-total-count').textContent = count;
+            updateExamTimerDisplay();
+            renderExamQuestion();
+            renderExamGrid();
+
+            clearInterval(examTimerInterval);
+            examTimerInterval = setInterval(() => {
+                examSecondsLeft--;
+                updateExamTimerDisplay();
+                if (examSecondsLeft <= 0) {
+                    clearInterval(examTimerInterval);
+                    submitExam();
+                }
+            }, 1000);
+        }
+
+        function updateExamTimerDisplay() {
+            const m = Math.floor(examSecondsLeft / 60).toString().padStart(2, '0');
+            const s = (examSecondsLeft % 60).toString().padStart(2, '0');
+            const timerEl = document.getElementById('exam-timer');
+            timerEl.textContent = `${m}:${s}`;
+            if (examSecondsLeft <= 60) {
+                timerEl.parentElement.classList.add('animate-pulse');
+            } else {
+                timerEl.parentElement.classList.remove('animate-pulse');
+            }
+        }
+
+        function renderExamQuestion() {
+            const q = examQuestions[eCurrentIndex];
+            document.getElementById('e-q-badge').textContent = `Câu ${eCurrentIndex + 1} / ${examQuestions.length}`;
+            document.getElementById('e-q-text').textContent = `${eCurrentIndex + 1}. ${q.q}`;
+
+            // Flag button state
+            const flagBtn = document.getElementById('btn-flag-q');
+            if (eFlagged[eCurrentIndex]) {
+                flagBtn.classList.add('bg-amber-100', 'text-amber-800', 'border-amber-300');
+                flagBtn.textContent = '🚩 Đã đánh dấu';
+            } else {
+                flagBtn.classList.remove('bg-amber-100', 'text-amber-800', 'border-amber-300');
+                flagBtn.textContent = '🚩 Đánh dấu xem lại';
+            }
+
+            const optList = document.getElementById('e-options-list');
+            optList.innerHTML = '';
+
+            q.options.forEach((optText, idx) => {
+                const isSelected = eUserAnswers[eCurrentIndex] === idx;
+                const btn = document.createElement('button');
+                btn.className = `w-full text-left p-4 rounded-xl border text-sm sm:text-base font-medium transition-all flex items-center justify-between zh-text ${
+                    isSelected
+                        ? 'border-indigo-600 bg-indigo-50 text-indigo-900 font-semibold ring-1 ring-indigo-600'
+                        : 'border-slate-200 hover:border-indigo-300 hover:bg-slate-50 text-slate-800'
+                }`;
+                btn.innerHTML = `
+                    <span>${optText}</span>
+                    <span class="w-5 h-5 rounded-full border flex items-center justify-center ${
+                        isSelected ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-300'
+                    }">
+                        ${isSelected ? '<span class="w-2 h-2 rounded-full bg-white"></span>' : ''}
+                    </span>
+                `;
+                btn.onclick = () => {
+                    eUserAnswers[eCurrentIndex] = idx;
+                    document.getElementById('exam-answered-count').textContent = Object.keys(eUserAnswers).length;
+                    renderExamQuestion();
+                    renderExamGrid();
+                };
+                optList.appendChild(btn);
+            });
+
+            document.getElementById('e-btn-prev').disabled = eCurrentIndex === 0;
+            document.getElementById('e-btn-next').disabled = eCurrentIndex === examQuestions.length - 1;
+        }
+
+        function toggleFlagExamQuestion() {
+            eFlagged[eCurrentIndex] = !eFlagged[eCurrentIndex];
+            renderExamQuestion();
+            renderExamGrid();
+        }
+
+        function prevExamQuestion() {
+            if (eCurrentIndex > 0) {
+                eCurrentIndex--;
+                renderExamQuestion();
+                renderExamGrid();
+            }
+        }
+
+        function nextExamQuestion() {
+            if (eCurrentIndex < examQuestions.length - 1) {
+                eCurrentIndex++;
+                renderExamQuestion();
+                renderExamGrid();
+            }
+        }
+
+        function renderExamGrid() {
+            const grid = document.getElementById('e-question-grid');
+            grid.innerHTML = '';
+
+            examQuestions.forEach((_, idx) => {
+                const btn = document.createElement('button');
+                const isAnswered = eUserAnswers[idx] !== undefined;
+                const isFlagged = eFlagged[idx];
+                const isCurrent = idx === eCurrentIndex;
+
+                let cls = "h-9 rounded-lg text-xs font-bold transition-all relative flex items-center justify-center ";
+                if (isCurrent) {
+                    cls += "ring-2 ring-indigo-500 ";
+                }
+                if (isAnswered) {
+                    cls += "bg-indigo-600 text-white";
+                } else {
+                    cls += "bg-slate-100 text-slate-600 hover:bg-slate-200";
+                }
+
+                btn.className = cls;
+                btn.innerHTML = `
+                    ${idx + 1}
+                    ${isFlagged ? '<span class="w-2 h-2 rounded-full bg-amber-400 absolute top-1 right-1"></span>' : ''}
+                `;
+                btn.onclick = () => {
+                    eCurrentIndex = idx;
+                    renderExamQuestion();
+                    renderExamGrid();
+                };
+                grid.appendChild(btn);
+            });
+        }
+
+        function openSubmitModal() {
+            const answered = Object.keys(eUserAnswers).length;
+            const total = examQuestions.length;
+            const unanswered = total - answered;
+
+            const msgEl = document.getElementById('modal-submit-msg');
+            if (unanswered > 0) {
+                msgEl.textContent = `Bạn đã làm ${answered}/${total} câu (còn ${unanswered} câu chưa chọn đáp án). Bạn có chắc chắn muốn nộp bài ngay bây giờ không?`;
+            } else {
+                msgEl.textContent = `Bạn đã hoàn thành toàn bộ ${total}/${total} câu hỏi. Xác nhận nộp bài để xem điểm và giải thích chi tiết?`;
+            }
+
+            const modal = document.getElementById('submit-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSubmitModal() {
+            const modal = document.getElementById('submit-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitExam() {
+            closeSubmitModal();
+            clearInterval(examTimerInterval);
+
+            const total = examQuestions.length;
+            let correctCount = 0;
+
+            examQuestions.forEach((q, idx) => {
+                if (eUserAnswers[idx] === q.ans) {
+                    correctCount++;
+                }
+            });
+
+            const wrongCount = total - correctCount;
+            const score = ((correctCount / total) * 10).toFixed(2);
+            const usedSeconds = examTotalSeconds - examSecondsLeft;
+            const usedM = Math.floor(usedSeconds / 60).toString().padStart(2, '0');
+            const usedS = (usedSeconds % 60).toString().padStart(2, '0');
+
+            document.getElementById('res-score').textContent = score;
+            document.getElementById('res-correct').textContent = correctCount;
+            document.getElementById('res-wrong').textContent = wrongCount;
+            document.getElementById('res-time').textContent = `${usedM}:${usedS}`;
+
+            const feedbackEl = document.getElementById('res-feedback');
+            if (score >= 8.5) {
+                feedbackEl.textContent = "Xuất sắc! Bạn đã nắm rất chắc thuật ngữ và lý thuyết Marketing tiếng Trung.";
+            } else if (score >= 6.5) {
+                feedbackEl.textContent = "Khá tốt! Hãy xem lại giải thích các câu sai bên dưới để đạt điểm tối đa nhé.";
+            } else {
+                feedbackEl.textContent = "Cần ôn tập thêm! Hãy đọc kỹ phần phân tích đáp án đúng/sai bên dưới để củng cố kiến thức.";
+            }
+
+            document.getElementById('exam-active').classList.add('hidden');
+            document.getElementById('exam-result').classList.remove('hidden');
+
+            filterExamReview('all');
+        }
+
+        function filterExamReview(filterType) {
+            const listEl = document.getElementById('exam-review-list');
+            listEl.innerHTML = '';
+
+            examQuestions.forEach((q, idx) => {
+                const userAns = eUserAnswers[idx];
+                const isCorrect = userAns === q.ans;
+
+                if (filterType === 'wrong' && isCorrect) return;
+
+                const card = document.createElement('div');
+                card.className = `bg-white rounded-2xl p-5 sm:p-6 border shadow-sm space-y-4 ${
+                    isCorrect ? 'border-emerald-200' : 'border-rose-200'
+                }`;
+
+                const statusBadge = isCorrect
+                    ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">✓ Đúng (+${(10/examQuestions.length).toFixed(2)}đ)</span>`
+                    : `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700">✕ ${userAns === undefined ? 'Bỏ trống' : 'Sai'}</span>`;
+
+                const optionsHtml = q.options.map((opt, oIdx) => {
+                    let optClass = "p-3 rounded-xl border text-xs sm:text-sm zh-text ";
+                    if (oIdx === q.ans) {
+                        optClass += "bg-emerald-50 border-emerald-500 text-emerald-900 font-bold";
+                    } else if (oIdx === userAns && userAns !== q.ans) {
+                        optClass += "bg-rose-50 border-rose-500 text-rose-900 font-semibold";
+                    } else {
+                        optClass += "bg-slate-50 border-slate-200 text-slate-600";
+                    }
+                    return `<div class="${optClass}">${opt}</div>`;
+                }).join('');
+
+                const breakdownHtml = q.breakdown.map((b, bIdx) => {
+                    const cls = bIdx === q.ans ? 'text-emerald-700 font-medium' : 'text-slate-600';
+                    return `<li class="${cls}">${b}</li>`;
+                }).join('');
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-slate-500">Câu ${idx + 1} (Mã đề gốc #${q.id})</span>
+                        ${statusBadge}
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-900 text-base zh-text">${q.q}</h4>
+                        <p class="text-xs text-slate-500 italic mt-1">${q.vi}</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        ${optionsHtml}
+                    </div>
+                    <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/70 space-y-2 text-xs sm:text-sm">
+                        <p class="text-slate-800"><strong>💡 Giải thích cốt lõi:</strong> ${q.core}</p>
+                        <ul class="list-disc list-inside space-y-1 pt-1">
+                            ${breakdownHtml}
+                        </ul>
+                        <p class="text-amber-800 pt-1 zh-text"><strong>📖 Từ vựng:</strong> ${q.vocab}</p>
+                    </div>
+                `;
+                listEl.appendChild(card);
+            });
+        }
+
+        function resetExamSetup() {
+            document.getElementById('exam-result').classList.add('hidden');
+            document.getElementById('exam-active').classList.add('hidden');
+            document.getElementById('exam-setup').classList.remove('hidden');
+        }
+
+        // =========================================================================
+        // 7. RENDER STUDY NOTES
+        // =========================================================================
+        function renderNotes() {
+            const container = document.getElementById('notes-container');
+            container.innerHTML = STUDY_NOTES.map(note => `
+                <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/40 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="font-bold text-slate-900 text-base zh-text">${note.title}</h3>
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-50 text-indigo-700 shrink-0">${note.badge}</span>
+                    </div>
+                    <div class="text-xs sm:text-sm leading-relaxed zh-text">
+                        ${note.content}
+                    </div>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>
